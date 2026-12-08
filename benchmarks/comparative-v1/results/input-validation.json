@@ -1,0 +1,110 @@
+[
+  {
+    "model": "01-original-fp32",
+    "chunk": "de-long-0",
+    "ids_identical": true,
+    "noise_length": 37296,
+    "reference_length": 37296,
+    "noise_bit_identical": true,
+    "predictor_seconds": 18.88161277770996
+  },
+  {
+    "model": "01-original-fp32",
+    "chunk": "en-medium-0",
+    "ids_identical": true,
+    "noise_length": 18432,
+    "reference_length": 18432,
+    "noise_bit_identical": true,
+    "predictor_seconds": 9.328312873840332
+  },
+  {
+    "model": "01-original-fp32",
+    "chunk": "uk-short-0",
+    "ids_identical": true,
+    "noise_length": 8208,
+    "reference_length": 8208,
+    "noise_bit_identical": true,
+    "predictor_seconds": 4.125298976898193
+  },
+  {
+    "model": "02-robbiemed-int8",
+    "chunk": "de-long-0",
+    "ids_identical": true,
+    "noise_length": 37296,
+    "reference_length": 37296,
+    "noise_bit_identical": true,
+    "predictor_seconds": 18.88161277770996
+  },
+  {
+    "model": "02-robbiemed-int8",
+    "chunk": "en-medium-0",
+    "ids_identical": true,
+    "noise_length": 18432,
+    "reference_length": 18432,
+    "noise_bit_identical": true,
+    "predictor_seconds": 9.328312873840332
+  },
+  {
+    "model": "02-robbiemed-int8",
+    "chunk": "uk-short-0",
+    "ids_identical": true,
+    "noise_length": 8208,
+    "reference_length": 8208,
+    "noise_bit_identical": true,
+    "predictor_seconds": 4.125298976898193
+  },
+  {
+    "model": "09-tiny-compact-asym",
+    "chunk": "de-long-0",
+    "ids_identical": true,
+    "noise_length": 37296,
+    "reference_length": 37296,
+    "noise_bit_identical": true,
+    "predictor_seconds": 18.88161277770996
+  },
+  {
+    "model": "09-tiny-compact-asym",
+    "chunk": "en-medium-0",
+    "ids_identical": true,
+    "noise_length": 18432,
+    "reference_length": 18432,
+    "noise_bit_identical": true,
+    "predictor_seconds": 9.328312873840332
+  },
+  {
+    "model": "09-tiny-compact-asym",
+    "chunk": "uk-short-0",
+    "ids_identical": true,
+    "noise_length": 8208,
+    "reference_length": 8208,
+    "noise_bit_identical": true,
+    "predictor_seconds": 4.125298023223877
+  },
+  {
+    "model": "10-tiny-small-asym",
+    "chunk": "de-long-0",
+    "ids_identical": true,
+    "noise_length": 37296,
+    "reference_length": 37296,
+    "noise_bit_identical": true,
+    "predictor_seconds": 18.88209342956543
+  },
+  {
+    "model": "10-tiny-small-asym",
+    "chunk": "en-medium-0",
+    "ids_identical": true,
+    "noise_length": 18432,
+    "reference_length": 18432,
+    "noise_bit_identical": true,
+    "predictor_seconds": 9.328241348266602
+  },
+  {
+    "model": "10-tiny-small-asym",
+    "chunk": "uk-short-0",
+    "ids_identical": true,
+    "noise_length": 8208,
+    "reference_length": 8208,
+    "noise_bit_identical": true,
+    "predictor_seconds": 4.125219345092773
+  }
+]

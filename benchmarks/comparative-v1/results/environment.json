@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-28T23:40:31.608682+00:00",
+  "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+  "physical_cores": 16,
+  "logical_processors": 32,
+  "core_masks": [
+    "0x3",
+    "0xc",
+    "0x30",
+    "0xc0",
+    "0x300",
+    "0xc00",
+    "0x3000",
+    "0xc000",
+    "0x30000",
+    "0xc0000",
+    "0x300000",
+    "0xc00000",
+    "0x3000000",
+    "0xc000000",
+    "0x30000000",
+    "0xc0000000"
+  ],
+  "l3_domain_masks": [
+    "0xffff",
+    "0xffff0000"
+  ],
+  "affinity": {
+    "1": 4,
+    "4": 85
+  },
+  "architecture": "AMD64",
+  "installed_ram_bytes": 68719476736,
+  "os": "Windows-11-10.0.26300-SP0",
+  "simd": [
+    "sse2",
+    "ssse3",
+    "sse4.1",
+    "sse4.2",
+    "avx",
+    "avx2",
+    "fma",
+    "f16c"
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "python": "3.13.13 (main, Apr 14 2026, 14:30:19) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.5",
+  "onnxruntime": "1.32.0",
+  "engine_commit": "8bac4b296cea32ac18b621103f3fba3cb903fe7a",
+  "native_exe_sha256": "4c8b7d2ac5173c467104a9614fc794299e38dd1183318c83374961122a05dfad",
+  "power_plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Збалансований)",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "ort_execution": "sequential, inter_op=1, ORT_ENABLE_ALL",
+  "benchmark_group": "release",
+  "engine_tag": "v0.3.0-alpha",
+  "download_conditions": "Model and runtime files were staged locally before timing. The benchmark started no background downloads."
+}

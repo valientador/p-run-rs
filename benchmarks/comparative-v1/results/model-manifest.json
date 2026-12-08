@@ -1,0 +1,182 @@
+{
+  "revisions": {
+    "original_revision": "724fb5abbf5502583fb520898d45929e62f02c0b",
+    "robbiemed_revision": "38303b5434210a3bbd1fa287ffce287e10a943b0",
+    "archived_pack_revision": "8dd77ff5e6f4b57282f76c676cd70379b08f2fd5"
+  },
+  "ort_runtime_support": {
+    "cpython": 36248516,
+    "numpy": 34264837,
+    "onnxruntime_python": 3927732
+  },
+  "configurations": {
+    "01-original-fp32": {
+      "label": "Original FP32",
+      "runtime": "ort",
+      "profile": "original",
+      "backend": "float",
+      "files": [
+        {
+          "file": ".local\\assets\\onnx\\duration_predictor.onnx",
+          "bytes": 3700147,
+          "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db"
+        },
+        {
+          "file": ".local\\assets\\onnx\\text_encoder.onnx",
+          "bytes": 36416150,
+          "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff"
+        },
+        {
+          "file": ".local\\assets\\onnx\\tts.json",
+          "bytes": 8253,
+          "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09"
+        },
+        {
+          "file": ".local\\assets\\onnx\\unicode_indexer.json",
+          "bytes": 277676,
+          "sha256": "9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f"
+        },
+        {
+          "file": ".local\\assets\\onnx\\vector_estimator.onnx",
+          "bytes": 256534781,
+          "sha256": "883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c"
+        },
+        {
+          "file": ".local\\assets\\onnx\\vocoder.onnx",
+          "bytes": 101424195,
+          "sha256": "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba"
+        },
+        {
+          "file": ".local\\assets\\voice_styles\\M1.json",
+          "bytes": 291748,
+          "sha256": "e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b"
+        }
+      ],
+      "model_bytes": 398652950,
+      "runtime_bytes": 46207440,
+      "runtime_support_bytes": 74441085,
+      "model_plus_runtime_bytes": 519301475,
+      "runtime_artifacts": [
+        {
+          "file": "onnxruntime.dll",
+          "bytes": 22668600
+        },
+        {
+          "file": "onnxruntime_providers_shared.dll",
+          "bytes": 21816
+        },
+        {
+          "file": "onnxruntime_pybind11_state.pyd",
+          "bytes": 23517024
+        }
+      ]
+    },
+    "02-robbiemed-int8": {
+      "label": "robbiemed INT8",
+      "runtime": "ort",
+      "profile": "robbiemed",
+      "backend": "float",
+      "files": [
+        {
+          "file": ".local\\assets\\onnx\\duration_predictor.onnx",
+          "bytes": 3700147,
+          "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db"
+        },
+        {
+          "file": ".local\\assets\\onnx\\tts.json",
+          "bytes": 8253,
+          "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09"
+        },
+        {
+          "file": ".local\\assets\\onnx\\unicode_indexer.json",
+          "bytes": 277676,
+          "sha256": "9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f"
+        },
+        {
+          "file": ".local\\assets\\onnx\\vocoder.onnx",
+          "bytes": 101424195,
+          "sha256": "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba"
+        },
+        {
+          "file": ".local\\assets\\voice_styles\\M1.json",
+          "bytes": 291748,
+          "sha256": "e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b"
+        },
+        {
+          "file": ".local\\robbiemed\\text_encoder.onnx",
+          "bytes": 16218027,
+          "sha256": "d32a22d345ecbc288b5fc121ad0aa27bd4708f9617b6c7372410836f6e02db71"
+        },
+        {
+          "file": ".local\\robbiemed\\vector_estimator.onnx",
+          "bytes": 65588112,
+          "sha256": "9c6408bdf36ef1fa534a93baac7f828c0abb5b1b87b792153497603fcf0f5763"
+        }
+      ],
+      "model_bytes": 187508158,
+      "runtime_bytes": 46207440,
+      "runtime_support_bytes": 74441085,
+      "model_plus_runtime_bytes": 308156683,
+      "runtime_artifacts": [
+        {
+          "file": "onnxruntime.dll",
+          "bytes": 22668600
+        },
+        {
+          "file": "onnxruntime_providers_shared.dll",
+          "bytes": 21816
+        },
+        {
+          "file": "onnxruntime_pybind11_state.pyd",
+          "bytes": 23517024
+        }
+      ]
+    },
+    "09-tiny-compact-asym": {
+      "label": "Compact W4A8 Asym",
+      "runtime": "archived-native",
+      "profile": "compact",
+      "backend": "asym",
+      "files": [
+        {
+          "profile": "compact",
+          "bytes": 81859450,
+          "sha256": "6c2cdd24f4aed55ddf164b12255fccd501c903d28c74f3790090062bf68aaaa2"
+        }
+      ],
+      "model_bytes": 81859450,
+      "runtime_bytes": 767488,
+      "runtime_support_bytes": 0,
+      "model_plus_runtime_bytes": 82626938,
+      "runtime_artifacts": [
+        {
+          "file": "comparative_bench.exe",
+          "bytes": 767488
+        }
+      ]
+    },
+    "10-tiny-small-asym": {
+      "label": "Small W4A8 Asym",
+      "runtime": "archived-native",
+      "profile": "small",
+      "backend": "asym",
+      "files": [
+        {
+          "profile": "small",
+          "bytes": 74097274,
+          "sha256": "1bcd435803c1c9d806a2dfc6799d6fbac0a928b9dca7435d141b45d8f62afafc"
+        }
+      ],
+      "model_bytes": 74097274,
+      "runtime_bytes": 767488,
+      "runtime_support_bytes": 0,
+      "model_plus_runtime_bytes": 74864762,
+      "runtime_artifacts": [
+        {
+          "file": "comparative_bench.exe",
+          "bytes": 767488
+        }
+      ]
+    }
+  }
+}

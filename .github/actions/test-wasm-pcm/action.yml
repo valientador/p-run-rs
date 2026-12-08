@@ -1,0 +1,17 @@
+name: Test WASM PCM against the pinned Compact fixture
+description: Check exact SIMD128 output and Relaxed SIMD tolerances with one, two, and four threads.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        fixture=scripts/fixtures/wasm-pcm.json
+        expected=$(node -p 'require("./" + process.argv[1]).modelSha256' "$fixture")
+        if [[ -f "web/assets/supertonic-3-compact.prk" ]] && printf '%s  %s\n' "$expected" "web/assets/supertonic-3-compact.prk" | sha256sum --check --status; then
+          model=web/assets/supertonic-3-compact.prk
+        else
+          model="$RUNNER_TEMP/p-run-pcm-compact.prk"
+          url=$(node -p 'require("./" + process.argv[1]).modelUrl' "$fixture")
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --output "$model" "$url"
+        fi
+        PRUN_PCM_MODEL="$model" node --test scripts/test-wasm-pcm.mjs

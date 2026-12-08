@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "flavor": "simd128",
+      "model": "small",
+      "backend": 2,
+      "exact": true,
+      "maxAbs": 0,
+      "rmse": 0,
+      "nonFinite": 0,
+      "maxAmp": 0.51,
+      "baseMemMiB": 84.5,
+      "candMemMiB": 84.5
+    },
+    {
+      "flavor": "simd128",
+      "model": "compact",
+      "backend": 2,
+      "exact": true,
+      "maxAbs": 0,
+      "rmse": 0,
+      "nonFinite": 0,
+      "maxAmp": 0.4468,
+      "baseMemMiB": 91.88,
+      "candMemMiB": 91.88
+    },
+    {
+      "flavor": "simd128",
+      "model": "balanced",
+      "backend": 2,
+      "exact": false,
+      "maxAbs": 0.00000374,
+      "rmse": 1.957e-7,
+      "nonFinite": 0,
+      "maxAmp": 0.4601,
+      "baseMemMiB": 113.56,
+      "candMemMiB": 113.56
+    },
+    {
+      "flavor": "simd128",
+      "model": "int8",
+      "backend": 0,
+      "exact": false,
+      "maxAbs": 0.000009604,
+      "rmse": 2.433e-7,
+      "nonFinite": 0,
+      "maxAmp": 0.4294,
+      "baseMemMiB": 140.94,
+      "candMemMiB": 140.94
+    },
+    {
+      "flavor": "simd128",
+      "model": "fp32",
+      "backend": 0,
+      "exact": false,
+      "maxAbs": 0.0000345,
+      "rmse": 9.586e-7,
+      "nonFinite": 0,
+      "maxAmp": 0.4228,
+      "baseMemMiB": 392.38,
+      "candMemMiB": 392.38
+    },
+    {
+      "flavor": "relaxed",
+      "model": "small",
+      "backend": 2,
+      "exact": true,
+      "maxAbs": 0,
+      "rmse": 0,
+      "nonFinite": 0,
+      "maxAmp": 0.4669,
+      "baseMemMiB": 84.19,
+      "candMemMiB": 84.19
+    },
+    {
+      "flavor": "relaxed",
+      "model": "compact",
+      "backend": 2,
+      "exact": true,
+      "maxAbs": 0,
+      "rmse": 0,
+      "nonFinite": 0,
+      "maxAmp": 0.465,
+      "baseMemMiB": 91.63,
+      "candMemMiB": 91.63
+    },
+    {
+      "flavor": "relaxed",
+      "model": "balanced",
+      "backend": 2,
+      "exact": false,
+      "maxAbs": 0.000004679,
+      "rmse": 1.92e-7,
+      "nonFinite": 0,
+      "maxAmp": 0.4885,
+      "baseMemMiB": 113.25,
+      "candMemMiB": 113.25
+    },
+    {
+      "flavor": "relaxed",
+      "model": "int8",
+      "backend": 0,
+      "exact": false,
+      "maxAbs": 0.000008494,
+      "rmse": 2.541e-7,
+      "nonFinite": 0,
+      "maxAmp": 0.4294,
+      "baseMemMiB": 140.94,
+      "candMemMiB": 140.94
+    },
+    {
+      "flavor": "relaxed",
+      "model": "fp32",
+      "backend": 0,
+      "exact": false,
+      "maxAbs": 0.00006427,
+      "rmse": 0.000001738,
+      "nonFinite": 0,
+      "maxAmp": 0.4228,
+      "baseMemMiB": 392.38,
+      "candMemMiB": 392.38
+    }
+  ]
+}

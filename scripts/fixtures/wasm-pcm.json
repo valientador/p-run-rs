@@ -1,0 +1,19 @@
+{
+  "engineRevision": "2e6c3d923577c3b597753c08f9769697eba472a1",
+  "modelUrl": "https://huggingface.co/314rock/supertonic-3-prk/resolve/01b3645b77d22abbe96d25c3e6b66697326eca56/supertonic-3-compact.prk",
+  "modelSha256": "e2df8ba64eda4785d1c5e952183424fea23a1f95cc08f61207107f681a576c69",
+  "text": "Привіт, світе! Сьогодні чудовий день.",
+  "options": { "language": "uk", "voice": "M1", "steps": 8, "speed": 1.05, "seed": 42 },
+  "sampleRate": 44100,
+  "samples": 173262,
+  "simd128Sha256": {
+    "float": "683e1d2b5c4dceab7d04100538c570920adf80744e8efd7110f7c349867febe3",
+    "w4a8-asym": "3deef1537038ffb2be37ceec49eab6bfc97fff708b70b3e62e6fb806e858a152",
+    "w4a8-sym": "457327c071ecfb74faa237bda9f904cfe78677011f580328eafd74cab1a52380"
+  },
+  "relaxedSimdTolerance": {
+    "float": { "peakAbs": 0.001, "relativeRms": 0.001 },
+    "w4a8-asym": { "peakAbs": 0.16, "relativeRms": 0.18 },
+    "w4a8-sym": { "peakAbs": 0.22, "relativeRms": 0.25 }
+  }
+}

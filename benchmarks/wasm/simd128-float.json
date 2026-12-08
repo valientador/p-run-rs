@@ -1,0 +1,217 @@
+{
+  "meta": {
+    "date": "2026-11-28T21:55:20.664Z",
+    "node": "v22.17.1",
+    "v8": "12.4.254.21-node.27",
+    "base_wasm": "archived build",
+    "cand_wasm": "archived build",
+    "base_bytes": 370224,
+    "cand_bytes": 384105,
+    "bytes_delta": 13881,
+    "warmup": 2,
+    "runs": 5,
+    "mode": "float"
+  },
+  "cases": [
+    {
+      "id": "compact_5s_uk4",
+      "model": "compact",
+      "steps": 5,
+      "mode": 0,
+      "duration_s": 3.929,
+      "base_load_ms": 28.03,
+      "cand_load_ms": 26.84,
+      "base": {
+        "n": 5,
+        "median": 2651.12,
+        "min": 2631.32,
+        "max": 2690.09,
+        "mean": 2655.6,
+        "cv_pct": 0.95,
+        "raw": [
+          2671.79,
+          2631.32,
+          2633.68,
+          2651.12,
+          2690.09
+        ]
+      },
+      "cand": {
+        "n": 5,
+        "median": 2159.94,
+        "min": 2155.8,
+        "max": 2272.09,
+        "mean": 2183.69,
+        "cv_pct": 2.28,
+        "raw": [
+          2158.92,
+          2155.8,
+          2159.94,
+          2171.68,
+          2272.09
+        ]
+      },
+      "delta_pct": -18.53,
+      "speedup": 1.2274,
+      "base_rtf": 0.6748,
+      "cand_rtf": 0.5498,
+      "base_mem_mib": 91.25,
+      "cand_mem_mib": 91.25,
+      "pcm_exact": true,
+      "pcm_max_abs": 0,
+      "pcm_rmse": 0,
+      "cand_non_finite": 0,
+      "cand_max_amp": 0.4574
+    },
+    {
+      "id": "compact_8s_uk4",
+      "model": "compact",
+      "steps": 8,
+      "mode": 0,
+      "duration_s": 3.929,
+      "base_load_ms": 26.3,
+      "cand_load_ms": 24.97,
+      "base": {
+        "n": 5,
+        "median": 4612.12,
+        "min": 4435.38,
+        "max": 4776.2,
+        "mean": 4604.08,
+        "cv_pct": 2.71,
+        "raw": [
+          4612.12,
+          4643.92,
+          4776.2,
+          4552.76,
+          4435.38
+        ]
+      },
+      "cand": {
+        "n": 5,
+        "median": 3694.74,
+        "min": 3508.42,
+        "max": 3836.52,
+        "mean": 3660.78,
+        "cv_pct": 3.9,
+        "raw": [
+          3694.74,
+          3836.52,
+          3743.25,
+          3508.42,
+          3520.99
+        ]
+      },
+      "delta_pct": -19.89,
+      "speedup": 1.2483,
+      "base_rtf": 1.1739,
+      "cand_rtf": 0.9404,
+      "base_mem_mib": 91.25,
+      "cand_mem_mib": 91.25,
+      "pcm_exact": true,
+      "pcm_max_abs": 0,
+      "pcm_rmse": 0,
+      "cand_non_finite": 0,
+      "cand_max_amp": 0.3868
+    },
+    {
+      "id": "small_5s_uk4",
+      "model": "small",
+      "steps": 5,
+      "mode": 0,
+      "duration_s": 3.929,
+      "base_load_ms": 36.25,
+      "cand_load_ms": 24.77,
+      "base": {
+        "n": 5,
+        "median": 2845.77,
+        "min": 2791.95,
+        "max": 2946.77,
+        "mean": 2862.87,
+        "cv_pct": 2.12,
+        "raw": [
+          2830.77,
+          2845.77,
+          2791.95,
+          2946.77,
+          2899.07
+        ]
+      },
+      "cand": {
+        "n": 5,
+        "median": 2313.44,
+        "min": 2270.31,
+        "max": 2380.44,
+        "mean": 2316.99,
+        "cv_pct": 1.82,
+        "raw": [
+          2380.44,
+          2330.15,
+          2270.31,
+          2290.62,
+          2313.44
+        ]
+      },
+      "delta_pct": -18.71,
+      "speedup": 1.2301,
+      "base_rtf": 0.7243,
+      "cand_rtf": 0.5888,
+      "base_mem_mib": 83.88,
+      "cand_mem_mib": 83.88,
+      "pcm_exact": true,
+      "pcm_max_abs": 0,
+      "pcm_rmse": 0,
+      "cand_non_finite": 0,
+      "cand_max_amp": 0.4893
+    },
+    {
+      "id": "balanced_5s_uk4",
+      "model": "balanced",
+      "steps": 5,
+      "mode": 0,
+      "duration_s": 3.929,
+      "base_load_ms": 44.24,
+      "cand_load_ms": 33.64,
+      "base": {
+        "n": 5,
+        "median": 2949.36,
+        "min": 2877.74,
+        "max": 3107.71,
+        "mean": 2964.68,
+        "cv_pct": 2.89,
+        "raw": [
+          2949.36,
+          2933.4,
+          3107.71,
+          2955.17,
+          2877.74
+        ]
+      },
+      "cand": {
+        "n": 5,
+        "median": 2352.03,
+        "min": 2194.81,
+        "max": 2388.16,
+        "mean": 2308.49,
+        "cv_pct": 3.65,
+        "raw": [
+          2388.16,
+          2363.56,
+          2194.81,
+          2243.88,
+          2352.03
+        ]
+      },
+      "delta_pct": -20.25,
+      "speedup": 1.254,
+      "base_rtf": 0.7507,
+      "cand_rtf": 0.5987,
+      "base_mem_mib": 112.94,
+      "cand_mem_mib": 112.94,
+      "pcm_exact": false,
+      "pcm_max_abs": 0.000007316470146179199,
+      "pcm_rmse": 2.4887123065728845e-7,
+      "cand_non_finite": 0,
+      "cand_max_amp": 0.4764
+    }
+  ]
+}

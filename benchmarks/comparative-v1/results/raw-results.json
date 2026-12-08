@@ -1,0 +1,2410 @@
+{
+  "main-01-original-fp32-1t-8s": {
+    "key": "main-01-original-fp32-1t-8s",
+    "phase": "main",
+    "model": "01-original-fp32",
+    "threads": 1,
+    "steps": 8,
+    "affinity": "0x4",
+    "load": {
+      "model_ms": 7.709499999880791,
+      "session_ms": 488.7177999988198,
+      "baseline_bytes": 53538816,
+      "post_load_bytes": 479039488
+    },
+    "cases": [
+      {
+        "id": "uk-short",
+        "first": {
+          "case": "uk-short",
+          "index": 0,
+          "ms": 1383.3541999980807,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 173262,
+          "rate": 44100,
+          "peak_bytes": 499834880
+        },
+        "first_request": true,
+        "warmups": [
+          {
+            "case": "uk-short",
+            "index": 1,
+            "ms": 1362.6170000061393,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 505626624
+          },
+          {
+            "case": "uk-short",
+            "index": 2,
+            "ms": 1427.7977000027895,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 505692160
+          }
+        ],
+        "measured": [
+          {
+            "case": "uk-short",
+            "index": 3,
+            "ms": 1367.7013000026345,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 505692160
+          },
+          {
+            "case": "uk-short",
+            "index": 4,
+            "ms": 1392.741700001061,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 505692160
+          },
+          {
+            "case": "uk-short",
+            "index": 5,
+            "ms": 1384.2969999983907,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 505696256
+          },
+          {
+            "case": "uk-short",
+            "index": 6,
+            "ms": 1375.9219999983907,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 505696256
+          },
+          {
+            "case": "uk-short",
+            "index": 7,
+            "ms": 1408.2734000012279,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 505696256
+          }
+        ],
+        "peak_bytes": 505696256,
+        "pcm_sha256": "6a1fb53db8bb67d9f00b82eea61f95cbb0e4cef37de665a20f2477f673497387",
+        "peak": 0.37856417894363403,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.4466357308584687,
+        "nan_inf": 0,
+        "wav": "audio/main-01-original-fp32-1t-8s/uk-short.wav"
+      },
+      {
+        "id": "en-medium",
+        "first": {
+          "case": "en-medium",
+          "index": 0,
+          "ms": 2733.0427000001073,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 391789,
+          "rate": 44100,
+          "peak_bytes": 524849152
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "en-medium",
+            "index": 1,
+            "ms": 2739.1397000029683,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 544804864
+          },
+          {
+            "case": "en-medium",
+            "index": 2,
+            "ms": 2757.4149000048637,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 544804864
+          }
+        ],
+        "measured": [
+          {
+            "case": "en-medium",
+            "index": 3,
+            "ms": 2756.157499998808,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 544804864
+          },
+          {
+            "case": "en-medium",
+            "index": 4,
+            "ms": 2838.8104000017047,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 544804864
+          },
+          {
+            "case": "en-medium",
+            "index": 5,
+            "ms": 2827.7857000008225,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 544804864
+          },
+          {
+            "case": "en-medium",
+            "index": 6,
+            "ms": 2777.51439999789,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 544804864
+          },
+          {
+            "case": "en-medium",
+            "index": 7,
+            "ms": 2775.7639999985695,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 544804864
+          }
+        ],
+        "peak_bytes": 544804864,
+        "pcm_sha256": "9f6c60e52c80ddc0b7872f87a99eea1b640283e2aab62ea65d6bf09e5af80779",
+        "peak": 0.4150030314922333,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.2112310452820268,
+        "nan_inf": 0,
+        "wav": "audio/main-01-original-fp32-1t-8s/en-medium.wav"
+      },
+      {
+        "id": "de-long",
+        "first": {
+          "case": "de-long",
+          "index": 0,
+          "ms": 5887.439599998295,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 793027,
+          "rate": 44100,
+          "peak_bytes": 584138752
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "de-long",
+            "index": 1,
+            "ms": 5961.202899999917,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 622923776
+          },
+          {
+            "case": "de-long",
+            "index": 2,
+            "ms": 5995.330899998546,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 622923776
+          }
+        ],
+        "measured": [
+          {
+            "case": "de-long",
+            "index": 3,
+            "ms": 5984.556099995971,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 622923776
+          },
+          {
+            "case": "de-long",
+            "index": 4,
+            "ms": 5636.1405999958515,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 622923776
+          },
+          {
+            "case": "de-long",
+            "index": 5,
+            "ms": 5842.963699996471,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 622923776
+          },
+          {
+            "case": "de-long",
+            "index": 6,
+            "ms": 5799.38750000298,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 622923776
+          },
+          {
+            "case": "de-long",
+            "index": 7,
+            "ms": 5686.288500003517,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 622923776
+          }
+        ],
+        "peak_bytes": 622923776,
+        "pcm_sha256": "aad234ab0a41739b4c92ef9d92c198880630457704d590d5319b586cc2a172c1",
+        "peak": 0.4845120310783386,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.19154581117666863,
+        "nan_inf": 0,
+        "wav": "audio/main-01-original-fp32-1t-8s/de-long.wav"
+      }
+    ]
+  },
+  "main-02-robbiemed-int8-1t-8s": {
+    "key": "main-02-robbiemed-int8-1t-8s",
+    "phase": "main",
+    "model": "02-robbiemed-int8",
+    "threads": 1,
+    "steps": 8,
+    "affinity": "0x4",
+    "load": {
+      "model_ms": 7.5793000012636185,
+      "session_ms": 508.8715000003576,
+      "baseline_bytes": 53882880,
+      "post_load_bytes": 274407424
+    },
+    "cases": [
+      {
+        "id": "uk-short",
+        "first": {
+          "case": "uk-short",
+          "index": 0,
+          "ms": 1106.478100001812,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 173262,
+          "rate": 44100,
+          "peak_bytes": 292159488
+        },
+        "first_request": true,
+        "warmups": [
+          {
+            "case": "uk-short",
+            "index": 1,
+            "ms": 1107.9723000004888,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 298033152
+          },
+          {
+            "case": "uk-short",
+            "index": 2,
+            "ms": 1113.8813999965787,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 298033152
+          }
+        ],
+        "measured": [
+          {
+            "case": "uk-short",
+            "index": 3,
+            "ms": 1118.7225999981165,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 298033152
+          },
+          {
+            "case": "uk-short",
+            "index": 4,
+            "ms": 1127.556400001049,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 298033152
+          },
+          {
+            "case": "uk-short",
+            "index": 5,
+            "ms": 1117.007699996233,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 298037248
+          },
+          {
+            "case": "uk-short",
+            "index": 6,
+            "ms": 1119.1875,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 298037248
+          },
+          {
+            "case": "uk-short",
+            "index": 7,
+            "ms": 1116.560300000012,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 298037248
+          }
+        ],
+        "peak_bytes": 298037248,
+        "pcm_sha256": "4da3635cac85de3549db39b2709301a533e8bc3f72f73a5f29e8245a8f993bf6",
+        "peak": 0.39199700951576233,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.4207558495226882,
+        "nan_inf": 0,
+        "wav": "audio/main-02-robbiemed-int8-1t-8s/uk-short.wav"
+      },
+      {
+        "id": "en-medium",
+        "first": {
+          "case": "en-medium",
+          "index": 0,
+          "ms": 2176.099699996412,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 391789,
+          "rate": 44100,
+          "peak_bytes": 316080128
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "en-medium",
+            "index": 1,
+            "ms": 2136.7043000012636,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 336084992
+          },
+          {
+            "case": "en-medium",
+            "index": 2,
+            "ms": 2148.254300005734,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 336084992
+          }
+        ],
+        "measured": [
+          {
+            "case": "en-medium",
+            "index": 3,
+            "ms": 2149.092600002885,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 336084992
+          },
+          {
+            "case": "en-medium",
+            "index": 4,
+            "ms": 2150.42840000242,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 336084992
+          },
+          {
+            "case": "en-medium",
+            "index": 5,
+            "ms": 2150.8394000008702,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 336084992
+          },
+          {
+            "case": "en-medium",
+            "index": 6,
+            "ms": 2136.0882000029087,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 336084992
+          },
+          {
+            "case": "en-medium",
+            "index": 7,
+            "ms": 2137.7133000046015,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 336084992
+          }
+        ],
+        "peak_bytes": 336084992,
+        "pcm_sha256": "2ecaf6fda1ae5b533613574bd23720d047a8e59195c63b7d43ddaba06f8df90f",
+        "peak": 0.4153285622596741,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.21392637363478811,
+        "nan_inf": 0,
+        "wav": "audio/main-02-robbiemed-int8-1t-8s/en-medium.wav"
+      },
+      {
+        "id": "de-long",
+        "first": {
+          "case": "de-long",
+          "index": 0,
+          "ms": 4365.785000003874,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 793027,
+          "rate": 44100,
+          "peak_bytes": 373952512
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "de-long",
+            "index": 1,
+            "ms": 4326.980499997735,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 413425664
+          },
+          {
+            "case": "de-long",
+            "index": 2,
+            "ms": 4359.473199993372,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 413425664
+          }
+        ],
+        "measured": [
+          {
+            "case": "de-long",
+            "index": 3,
+            "ms": 4430.289700001478,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 413425664
+          },
+          {
+            "case": "de-long",
+            "index": 4,
+            "ms": 4334.565300002694,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 413425664
+          },
+          {
+            "case": "de-long",
+            "index": 5,
+            "ms": 4407.641500003636,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 413425664
+          },
+          {
+            "case": "de-long",
+            "index": 6,
+            "ms": 4438.228299997747,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 413425664
+          },
+          {
+            "case": "de-long",
+            "index": 7,
+            "ms": 4469.195100001991,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 413425664
+          }
+        ],
+        "peak_bytes": 413425664,
+        "pcm_sha256": "90dbb245ebf56a4ab8e14f44affb0b7b85de5204ceab71accb660444316d5e21",
+        "peak": 0.48372215032577515,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.18017671529468732,
+        "nan_inf": 0,
+        "wav": "audio/main-02-robbiemed-int8-1t-8s/de-long.wav"
+      }
+    ]
+  },
+  "main-09-tiny-compact-asym-1t-8s": {
+    "key": "main-09-tiny-compact-asym-1t-8s",
+    "phase": "main",
+    "model": "09-tiny-compact-asym",
+    "threads": 1,
+    "steps": 8,
+    "affinity": "0x4",
+    "load": {
+      "model_ms": 20.9506,
+      "session_ms": 0.0212,
+      "baseline_bytes": 4083712,
+      "post_load_bytes": 88350720
+    },
+    "cases": [
+      {
+        "id": "uk-short",
+        "first": {
+          "case": "uk-short",
+          "index": 0,
+          "ms": 769.3231999999999,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 173262,
+          "rate": 44100,
+          "peak_bytes": 97955840
+        },
+        "first_request": true,
+        "warmups": [
+          {
+            "case": "uk-short",
+            "index": 1,
+            "ms": 769.1151000000001,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 97955840
+          },
+          {
+            "case": "uk-short",
+            "index": 2,
+            "ms": 768.8107,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 97955840
+          }
+        ],
+        "measured": [
+          {
+            "case": "uk-short",
+            "index": 3,
+            "ms": 769.4803,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 97955840
+          },
+          {
+            "case": "uk-short",
+            "index": 4,
+            "ms": 771.5302,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 97955840
+          },
+          {
+            "case": "uk-short",
+            "index": 5,
+            "ms": 771.7878999999999,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 97955840
+          },
+          {
+            "case": "uk-short",
+            "index": 6,
+            "ms": 774.3212000000001,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 97955840
+          },
+          {
+            "case": "uk-short",
+            "index": 7,
+            "ms": 772.5779,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 97955840
+          }
+        ],
+        "peak_bytes": 97955840,
+        "pcm_sha256": "a58511fbd80b2b9bb93278dac7aae6c78792fa2303c548246b9dbe4f8e28cfca",
+        "peak": 0.3766201436519623,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.4523553924114924,
+        "nan_inf": 0,
+        "wav": "audio/main-09-tiny-compact-asym-1t-8s/uk-short.wav"
+      },
+      {
+        "id": "en-medium",
+        "first": {
+          "case": "en-medium",
+          "index": 0,
+          "ms": 1644.8517,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 391789,
+          "rate": 44100,
+          "peak_bytes": 109785088
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "en-medium",
+            "index": 1,
+            "ms": 1635.1038,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 109785088
+          },
+          {
+            "case": "en-medium",
+            "index": 2,
+            "ms": 1665.0366999999999,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 109785088
+          }
+        ],
+        "measured": [
+          {
+            "case": "en-medium",
+            "index": 3,
+            "ms": 1636.4729,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 109785088
+          },
+          {
+            "case": "en-medium",
+            "index": 4,
+            "ms": 1633.4062000000001,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 109785088
+          },
+          {
+            "case": "en-medium",
+            "index": 5,
+            "ms": 1637.4759999999999,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 109785088
+          },
+          {
+            "case": "en-medium",
+            "index": 6,
+            "ms": 1633.9775,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 109785088
+          },
+          {
+            "case": "en-medium",
+            "index": 7,
+            "ms": 1636.4005000000002,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 109785088
+          }
+        ],
+        "peak_bytes": 109785088,
+        "pcm_sha256": "04f427e0ce65c5647a09e6093b8c1bd695ddb29e53c9c11c737902108aef6e16",
+        "peak": 0.38054218888282776,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.2189239616221997,
+        "nan_inf": 0,
+        "wav": "audio/main-09-tiny-compact-asym-1t-8s/en-medium.wav"
+      },
+      {
+        "id": "de-long",
+        "first": {
+          "case": "de-long",
+          "index": 0,
+          "ms": 3575.2989,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 793027,
+          "rate": 44100,
+          "peak_bytes": 135487488
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "de-long",
+            "index": 1,
+            "ms": 3575.0545,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137097216
+          },
+          {
+            "case": "de-long",
+            "index": 2,
+            "ms": 3576.7362,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137097216
+          }
+        ],
+        "measured": [
+          {
+            "case": "de-long",
+            "index": 3,
+            "ms": 3601.8957,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137097216
+          },
+          {
+            "case": "de-long",
+            "index": 4,
+            "ms": 3649.9133,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137097216
+          },
+          {
+            "case": "de-long",
+            "index": 5,
+            "ms": 3642.7092000000002,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137097216
+          },
+          {
+            "case": "de-long",
+            "index": 6,
+            "ms": 3581.1684999999998,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137097216
+          },
+          {
+            "case": "de-long",
+            "index": 7,
+            "ms": 3600.3866000000003,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137097216
+          }
+        ],
+        "peak_bytes": 137097216,
+        "pcm_sha256": "4fee81a56c34c365ce9ab617402b13f74784dcf2a24af2f60394971257887c4f",
+        "peak": 0.4430576264858246,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.212237414362941,
+        "nan_inf": 0,
+        "wav": "audio/main-09-tiny-compact-asym-1t-8s/de-long.wav"
+      }
+    ]
+  },
+  "main-10-tiny-small-asym-1t-8s": {
+    "key": "main-10-tiny-small-asym-1t-8s",
+    "phase": "main",
+    "model": "10-tiny-small-asym",
+    "threads": 1,
+    "steps": 8,
+    "affinity": "0x4",
+    "load": {
+      "model_ms": 19.698400000000003,
+      "session_ms": 0.0188,
+      "baseline_bytes": 4079616,
+      "post_load_bytes": 80584704
+    },
+    "cases": [
+      {
+        "id": "uk-short",
+        "first": {
+          "case": "uk-short",
+          "index": 0,
+          "ms": 781.3145999999999,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 173259,
+          "rate": 44100,
+          "peak_bytes": 90185728
+        },
+        "first_request": true,
+        "warmups": [
+          {
+            "case": "uk-short",
+            "index": 1,
+            "ms": 761.7103,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90185728
+          },
+          {
+            "case": "uk-short",
+            "index": 2,
+            "ms": 772.0215000000001,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90185728
+          }
+        ],
+        "measured": [
+          {
+            "case": "uk-short",
+            "index": 3,
+            "ms": 767.6137,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90185728
+          },
+          {
+            "case": "uk-short",
+            "index": 4,
+            "ms": 775.1193,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90185728
+          },
+          {
+            "case": "uk-short",
+            "index": 5,
+            "ms": 763.6087,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90185728
+          },
+          {
+            "case": "uk-short",
+            "index": 6,
+            "ms": 757.5486,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90185728
+          },
+          {
+            "case": "uk-short",
+            "index": 7,
+            "ms": 801.5179999999999,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90185728
+          }
+        ],
+        "peak_bytes": 90185728,
+        "pcm_sha256": "f7ed8f7b57ec732f96a1399f890a688dbce4d121004b04303b95b316f5d2d498",
+        "peak": 0.41136038303375244,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.4273486514409064,
+        "nan_inf": 0,
+        "wav": "audio/main-10-tiny-small-asym-1t-8s/uk-short.wav"
+      },
+      {
+        "id": "en-medium",
+        "first": {
+          "case": "en-medium",
+          "index": 0,
+          "ms": 1672.5358999999999,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 391786,
+          "rate": 44100,
+          "peak_bytes": 102014976
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "en-medium",
+            "index": 1,
+            "ms": 1671.7450999999999,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102014976
+          },
+          {
+            "case": "en-medium",
+            "index": 2,
+            "ms": 1626.7830999999999,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102014976
+          }
+        ],
+        "measured": [
+          {
+            "case": "en-medium",
+            "index": 3,
+            "ms": 1642.9095,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102014976
+          },
+          {
+            "case": "en-medium",
+            "index": 4,
+            "ms": 1611.0172,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102014976
+          },
+          {
+            "case": "en-medium",
+            "index": 5,
+            "ms": 1612.6705000000002,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102014976
+          },
+          {
+            "case": "en-medium",
+            "index": 6,
+            "ms": 1630.077,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102014976
+          },
+          {
+            "case": "en-medium",
+            "index": 7,
+            "ms": 1663.1493000000003,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102014976
+          }
+        ],
+        "peak_bytes": 102014976,
+        "pcm_sha256": "4bf377f78b7ad46c3edeff0d556bd401144ea3743038b728f5509237d0698a33",
+        "peak": 0.459232360124588,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.2009387778021675,
+        "nan_inf": 0,
+        "wav": "audio/main-10-tiny-small-asym-1t-8s/en-medium.wav"
+      },
+      {
+        "id": "de-long",
+        "first": {
+          "case": "de-long",
+          "index": 0,
+          "ms": 3515.1191000000003,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 793047,
+          "rate": 44100,
+          "peak_bytes": 127713280
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "de-long",
+            "index": 1,
+            "ms": 3555.9324,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129323008
+          },
+          {
+            "case": "de-long",
+            "index": 2,
+            "ms": 3512.6398,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129323008
+          }
+        ],
+        "measured": [
+          {
+            "case": "de-long",
+            "index": 3,
+            "ms": 3524.2198,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129323008
+          },
+          {
+            "case": "de-long",
+            "index": 4,
+            "ms": 3521.254,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129323008
+          },
+          {
+            "case": "de-long",
+            "index": 5,
+            "ms": 3624.9577,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129323008
+          },
+          {
+            "case": "de-long",
+            "index": 6,
+            "ms": 3837.9002,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129323008
+          },
+          {
+            "case": "de-long",
+            "index": 7,
+            "ms": 3680.1773,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129323008
+          }
+        ],
+        "peak_bytes": 129323008,
+        "pcm_sha256": "9c4a53fd71058c6a667c779b27bf851e354b10956a0262978c66cf58afa64d98",
+        "peak": 0.47917336225509644,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.21252964830583812,
+        "nan_inf": 0,
+        "wav": "audio/main-10-tiny-small-asym-1t-8s/de-long.wav"
+      }
+    ]
+  },
+  "main-10-tiny-small-asym-4t-8s": {
+    "key": "main-10-tiny-small-asym-4t-8s",
+    "phase": "main",
+    "model": "10-tiny-small-asym",
+    "threads": 4,
+    "steps": 8,
+    "affinity": "0x55",
+    "load": {
+      "model_ms": 19.885199999999998,
+      "session_ms": 0.1143,
+      "baseline_bytes": 4083712,
+      "post_load_bytes": 80687104
+    },
+    "cases": [
+      {
+        "id": "uk-short",
+        "first": {
+          "case": "uk-short",
+          "index": 0,
+          "ms": 250.2779,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 173259,
+          "rate": 44100,
+          "peak_bytes": 90468352
+        },
+        "first_request": true,
+        "warmups": [
+          {
+            "case": "uk-short",
+            "index": 1,
+            "ms": 253.074,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90468352
+          },
+          {
+            "case": "uk-short",
+            "index": 2,
+            "ms": 251.13029999999998,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90468352
+          }
+        ],
+        "measured": [
+          {
+            "case": "uk-short",
+            "index": 3,
+            "ms": 248.1159,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90468352
+          },
+          {
+            "case": "uk-short",
+            "index": 4,
+            "ms": 247.9979,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90468352
+          },
+          {
+            "case": "uk-short",
+            "index": 5,
+            "ms": 248.9597,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90468352
+          },
+          {
+            "case": "uk-short",
+            "index": 6,
+            "ms": 250.00830000000002,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90468352
+          },
+          {
+            "case": "uk-short",
+            "index": 7,
+            "ms": 248.3119,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173259,
+            "rate": 44100,
+            "peak_bytes": 90468352
+          }
+        ],
+        "peak_bytes": 90468352,
+        "pcm_sha256": "f7ed8f7b57ec732f96a1399f890a688dbce4d121004b04303b95b316f5d2d498",
+        "peak": 0.41136038303375244,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.4273486514409064,
+        "nan_inf": 0,
+        "wav": "audio/main-10-tiny-small-asym-4t-8s/uk-short.wav"
+      },
+      {
+        "id": "en-medium",
+        "first": {
+          "case": "en-medium",
+          "index": 0,
+          "ms": 505.5814,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 391786,
+          "rate": 44100,
+          "peak_bytes": 102363136
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "en-medium",
+            "index": 1,
+            "ms": 503.6792,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102363136
+          },
+          {
+            "case": "en-medium",
+            "index": 2,
+            "ms": 509.4419,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102363136
+          }
+        ],
+        "measured": [
+          {
+            "case": "en-medium",
+            "index": 3,
+            "ms": 527.2975,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102363136
+          },
+          {
+            "case": "en-medium",
+            "index": 4,
+            "ms": 519.9572999999999,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102363136
+          },
+          {
+            "case": "en-medium",
+            "index": 5,
+            "ms": 517.4239,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102363136
+          },
+          {
+            "case": "en-medium",
+            "index": 6,
+            "ms": 509.1901,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102363136
+          },
+          {
+            "case": "en-medium",
+            "index": 7,
+            "ms": 534.8593999999999,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391786,
+            "rate": 44100,
+            "peak_bytes": 102363136
+          }
+        ],
+        "peak_bytes": 102363136,
+        "pcm_sha256": "4bf377f78b7ad46c3edeff0d556bd401144ea3743038b728f5509237d0698a33",
+        "peak": 0.459232360124588,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.2009387778021675,
+        "nan_inf": 0,
+        "wav": "audio/main-10-tiny-small-asym-4t-8s/en-medium.wav"
+      },
+      {
+        "id": "de-long",
+        "first": {
+          "case": "de-long",
+          "index": 0,
+          "ms": 1355.1336000000001,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 793047,
+          "rate": 44100,
+          "peak_bytes": 128057344
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "de-long",
+            "index": 1,
+            "ms": 1301.7865,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129667072
+          },
+          {
+            "case": "de-long",
+            "index": 2,
+            "ms": 1286.4885,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129667072
+          }
+        ],
+        "measured": [
+          {
+            "case": "de-long",
+            "index": 3,
+            "ms": 1339.5518,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129679360
+          },
+          {
+            "case": "de-long",
+            "index": 4,
+            "ms": 1339.5805,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129679360
+          },
+          {
+            "case": "de-long",
+            "index": 5,
+            "ms": 1324.4505,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129679360
+          },
+          {
+            "case": "de-long",
+            "index": 6,
+            "ms": 1364.3428,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129695744
+          },
+          {
+            "case": "de-long",
+            "index": 7,
+            "ms": 1301.4993000000002,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793047,
+            "rate": 44100,
+            "peak_bytes": 129695744
+          }
+        ],
+        "peak_bytes": 129695744,
+        "pcm_sha256": "9c4a53fd71058c6a667c779b27bf851e354b10956a0262978c66cf58afa64d98",
+        "peak": 0.47917336225509644,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.21252964830583812,
+        "nan_inf": 0,
+        "wav": "audio/main-10-tiny-small-asym-4t-8s/de-long.wav"
+      }
+    ]
+  },
+  "main-09-tiny-compact-asym-4t-8s": {
+    "key": "main-09-tiny-compact-asym-4t-8s",
+    "phase": "main",
+    "model": "09-tiny-compact-asym",
+    "threads": 4,
+    "steps": 8,
+    "affinity": "0x55",
+    "load": {
+      "model_ms": 22.0246,
+      "session_ms": 0.1028,
+      "baseline_bytes": 4075520,
+      "post_load_bytes": 88461312
+    },
+    "cases": [
+      {
+        "id": "uk-short",
+        "first": {
+          "case": "uk-short",
+          "index": 0,
+          "ms": 248.2975,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 173262,
+          "rate": 44100,
+          "peak_bytes": 98222080
+        },
+        "first_request": true,
+        "warmups": [
+          {
+            "case": "uk-short",
+            "index": 1,
+            "ms": 251.51469999999998,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 98222080
+          },
+          {
+            "case": "uk-short",
+            "index": 2,
+            "ms": 251.70369999999997,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 98222080
+          }
+        ],
+        "measured": [
+          {
+            "case": "uk-short",
+            "index": 3,
+            "ms": 249.9927,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 98222080
+          },
+          {
+            "case": "uk-short",
+            "index": 4,
+            "ms": 254.52429999999998,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 98222080
+          },
+          {
+            "case": "uk-short",
+            "index": 5,
+            "ms": 278.6355,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 98222080
+          },
+          {
+            "case": "uk-short",
+            "index": 6,
+            "ms": 256.05400000000003,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 98222080
+          },
+          {
+            "case": "uk-short",
+            "index": 7,
+            "ms": 256.5756,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 98222080
+          }
+        ],
+        "peak_bytes": 98222080,
+        "pcm_sha256": "a58511fbd80b2b9bb93278dac7aae6c78792fa2303c548246b9dbe4f8e28cfca",
+        "peak": 0.3766201436519623,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.4523553924114924,
+        "nan_inf": 0,
+        "wav": "audio/main-09-tiny-compact-asym-4t-8s/uk-short.wav"
+      },
+      {
+        "id": "en-medium",
+        "first": {
+          "case": "en-medium",
+          "index": 0,
+          "ms": 501.7256,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 391789,
+          "rate": 44100,
+          "peak_bytes": 110116864
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "en-medium",
+            "index": 1,
+            "ms": 498.4759,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 110116864
+          },
+          {
+            "case": "en-medium",
+            "index": 2,
+            "ms": 503.9053,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 110116864
+          }
+        ],
+        "measured": [
+          {
+            "case": "en-medium",
+            "index": 3,
+            "ms": 509.521,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 110116864
+          },
+          {
+            "case": "en-medium",
+            "index": 4,
+            "ms": 501.613,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 110116864
+          },
+          {
+            "case": "en-medium",
+            "index": 5,
+            "ms": 513.2787,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 110116864
+          },
+          {
+            "case": "en-medium",
+            "index": 6,
+            "ms": 530.4006999999999,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 110116864
+          },
+          {
+            "case": "en-medium",
+            "index": 7,
+            "ms": 534.6697,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 110116864
+          }
+        ],
+        "peak_bytes": 110116864,
+        "pcm_sha256": "04f427e0ce65c5647a09e6093b8c1bd695ddb29e53c9c11c737902108aef6e16",
+        "peak": 0.38054218888282776,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.2189239616221997,
+        "nan_inf": 0,
+        "wav": "audio/main-09-tiny-compact-asym-4t-8s/en-medium.wav"
+      },
+      {
+        "id": "de-long",
+        "first": {
+          "case": "de-long",
+          "index": 0,
+          "ms": 1304.0698,
+          "ttfa_ms": 0,
+          "chunks": 0,
+          "samples": 793027,
+          "rate": 44100,
+          "peak_bytes": 135761920
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "de-long",
+            "index": 1,
+            "ms": 1327.6666,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137367552
+          },
+          {
+            "case": "de-long",
+            "index": 2,
+            "ms": 1324.6708,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137367552
+          }
+        ],
+        "measured": [
+          {
+            "case": "de-long",
+            "index": 3,
+            "ms": 1400.8129000000001,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137367552
+          },
+          {
+            "case": "de-long",
+            "index": 4,
+            "ms": 1333.9524000000001,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137367552
+          },
+          {
+            "case": "de-long",
+            "index": 5,
+            "ms": 1380.4464,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137396224
+          },
+          {
+            "case": "de-long",
+            "index": 6,
+            "ms": 1328.4637,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137396224
+          },
+          {
+            "case": "de-long",
+            "index": 7,
+            "ms": 1356.5954,
+            "ttfa_ms": 0,
+            "chunks": 0,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 137396224
+          }
+        ],
+        "peak_bytes": 137396224,
+        "pcm_sha256": "4fee81a56c34c365ce9ab617402b13f74784dcf2a24af2f60394971257887c4f",
+        "peak": 0.4430576264858246,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.212237414362941,
+        "nan_inf": 0,
+        "wav": "audio/main-09-tiny-compact-asym-4t-8s/de-long.wav"
+      }
+    ]
+  },
+  "main-02-robbiemed-int8-4t-8s": {
+    "key": "main-02-robbiemed-int8-4t-8s",
+    "phase": "main",
+    "model": "02-robbiemed-int8",
+    "threads": 4,
+    "steps": 8,
+    "affinity": "0x55",
+    "load": {
+      "model_ms": 8.612399995326996,
+      "session_ms": 655.0254999995232,
+      "baseline_bytes": 54198272,
+      "post_load_bytes": 276709376
+    },
+    "cases": [
+      {
+        "id": "uk-short",
+        "first": {
+          "case": "uk-short",
+          "index": 0,
+          "ms": 568.4760000035167,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 173262,
+          "rate": 44100,
+          "peak_bytes": 295669760
+        },
+        "first_request": true,
+        "warmups": [
+          {
+            "case": "uk-short",
+            "index": 1,
+            "ms": 579.4415000006557,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 301477888
+          },
+          {
+            "case": "uk-short",
+            "index": 2,
+            "ms": 574.2242000028491,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 301600768
+          }
+        ],
+        "measured": [
+          {
+            "case": "uk-short",
+            "index": 3,
+            "ms": 554.29810000211,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 301600768
+          },
+          {
+            "case": "uk-short",
+            "index": 4,
+            "ms": 561.1334000006318,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 301608960
+          },
+          {
+            "case": "uk-short",
+            "index": 5,
+            "ms": 563.310700006783,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 301608960
+          },
+          {
+            "case": "uk-short",
+            "index": 6,
+            "ms": 564.9686999991536,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 301613056
+          },
+          {
+            "case": "uk-short",
+            "index": 7,
+            "ms": 590.751599997282,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 301613056
+          }
+        ],
+        "peak_bytes": 301613056,
+        "pcm_sha256": "4da3635cac85de3549db39b2709301a533e8bc3f72f73a5f29e8245a8f993bf6",
+        "peak": 0.39199700951576233,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.4207558495226882,
+        "nan_inf": 0,
+        "wav": "audio/main-02-robbiemed-int8-4t-8s/uk-short.wav"
+      },
+      {
+        "id": "en-medium",
+        "first": {
+          "case": "en-medium",
+          "index": 0,
+          "ms": 869.4941999986768,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 391789,
+          "rate": 44100,
+          "peak_bytes": 319664128
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "en-medium",
+            "index": 1,
+            "ms": 843.4574999958277,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 339709952
+          },
+          {
+            "case": "en-medium",
+            "index": 2,
+            "ms": 887.2532999962568,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 339709952
+          }
+        ],
+        "measured": [
+          {
+            "case": "en-medium",
+            "index": 3,
+            "ms": 931.6444000005722,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 339709952
+          },
+          {
+            "case": "en-medium",
+            "index": 4,
+            "ms": 897.5430999994278,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 339709952
+          },
+          {
+            "case": "en-medium",
+            "index": 5,
+            "ms": 852.6618999987841,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 339709952
+          },
+          {
+            "case": "en-medium",
+            "index": 6,
+            "ms": 866.1614999994636,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 339709952
+          },
+          {
+            "case": "en-medium",
+            "index": 7,
+            "ms": 844.5873000025749,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 339709952
+          }
+        ],
+        "peak_bytes": 339709952,
+        "pcm_sha256": "2ecaf6fda1ae5b533613574bd23720d047a8e59195c63b7d43ddaba06f8df90f",
+        "peak": 0.4153285622596741,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.21392637363478811,
+        "nan_inf": 0,
+        "wav": "audio/main-02-robbiemed-int8-4t-8s/en-medium.wav"
+      },
+      {
+        "id": "de-long",
+        "first": {
+          "case": "de-long",
+          "index": 0,
+          "ms": 1562.9276999980211,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 793027,
+          "rate": 44100,
+          "peak_bytes": 377507840
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "de-long",
+            "index": 1,
+            "ms": 1546.3791999965906,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 416862208
+          },
+          {
+            "case": "de-long",
+            "index": 2,
+            "ms": 1549.356100000441,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 416866304
+          }
+        ],
+        "measured": [
+          {
+            "case": "de-long",
+            "index": 3,
+            "ms": 1504.5991000011563,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 416866304
+          },
+          {
+            "case": "de-long",
+            "index": 4,
+            "ms": 1542.6124999970198,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 416866304
+          },
+          {
+            "case": "de-long",
+            "index": 5,
+            "ms": 1532.6261000037193,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 416866304
+          },
+          {
+            "case": "de-long",
+            "index": 6,
+            "ms": 1519.6749000027776,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 416866304
+          },
+          {
+            "case": "de-long",
+            "index": 7,
+            "ms": 1504.2751000002027,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 416866304
+          }
+        ],
+        "peak_bytes": 416866304,
+        "pcm_sha256": "90dbb245ebf56a4ab8e14f44affb0b7b85de5204ceab71accb660444316d5e21",
+        "peak": 0.48372215032577515,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.18017671529468732,
+        "nan_inf": 0,
+        "wav": "audio/main-02-robbiemed-int8-4t-8s/de-long.wav"
+      }
+    ]
+  },
+  "main-01-original-fp32-4t-8s": {
+    "key": "main-01-original-fp32-4t-8s",
+    "phase": "main",
+    "model": "01-original-fp32",
+    "threads": 4,
+    "steps": 8,
+    "affinity": "0x55",
+    "load": {
+      "model_ms": 7.943899996578693,
+      "session_ms": 552.7224000021815,
+      "baseline_bytes": 54190080,
+      "post_load_bytes": 481771520
+    },
+    "cases": [
+      {
+        "id": "uk-short",
+        "first": {
+          "case": "uk-short",
+          "index": 0,
+          "ms": 798.3918000012636,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 173262,
+          "rate": 44100,
+          "peak_bytes": 503406592
+        },
+        "first_request": true,
+        "warmups": [
+          {
+            "case": "uk-short",
+            "index": 1,
+            "ms": 808.8300000056624,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 509272064
+          },
+          {
+            "case": "uk-short",
+            "index": 2,
+            "ms": 862.1833000034094,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 509329408
+          }
+        ],
+        "measured": [
+          {
+            "case": "uk-short",
+            "index": 3,
+            "ms": 846.9836999997497,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 509329408
+          },
+          {
+            "case": "uk-short",
+            "index": 4,
+            "ms": 840.19659999758,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 509329408
+          },
+          {
+            "case": "uk-short",
+            "index": 5,
+            "ms": 814.9204000011086,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 509333504
+          },
+          {
+            "case": "uk-short",
+            "index": 6,
+            "ms": 832.1855999976397,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 509333504
+          },
+          {
+            "case": "uk-short",
+            "index": 7,
+            "ms": 837.9657000005245,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 173262,
+            "rate": 44100,
+            "peak_bytes": 509333504
+          }
+        ],
+        "peak_bytes": 509333504,
+        "pcm_sha256": "6a1fb53db8bb67d9f00b82eea61f95cbb0e4cef37de665a20f2477f673497387",
+        "peak": 0.37856417894363403,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.4466357308584687,
+        "nan_inf": 0,
+        "wav": "audio/main-01-original-fp32-4t-8s/uk-short.wav"
+      },
+      {
+        "id": "en-medium",
+        "first": {
+          "case": "en-medium",
+          "index": 0,
+          "ms": 1476.1242999956012,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 391789,
+          "rate": 44100,
+          "peak_bytes": 528416768
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "en-medium",
+            "index": 1,
+            "ms": 1415.7477000057697,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 548425728
+          },
+          {
+            "case": "en-medium",
+            "index": 2,
+            "ms": 1474.5095000043511,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 548425728
+          }
+        ],
+        "measured": [
+          {
+            "case": "en-medium",
+            "index": 3,
+            "ms": 1454.5104999989271,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 548425728
+          },
+          {
+            "case": "en-medium",
+            "index": 4,
+            "ms": 1459.8981000036001,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 548425728
+          },
+          {
+            "case": "en-medium",
+            "index": 5,
+            "ms": 1469.5866999998689,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 548425728
+          },
+          {
+            "case": "en-medium",
+            "index": 6,
+            "ms": 1457.6752000004053,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 548425728
+          },
+          {
+            "case": "en-medium",
+            "index": 7,
+            "ms": 1439.1374000012875,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 391789,
+            "rate": 44100,
+            "peak_bytes": 548425728
+          }
+        ],
+        "peak_bytes": 548425728,
+        "pcm_sha256": "9f6c60e52c80ddc0b7872f87a99eea1b640283e2aab62ea65d6bf09e5af80779",
+        "peak": 0.4150030314922333,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.2112310452820268,
+        "nan_inf": 0,
+        "wav": "audio/main-01-original-fp32-4t-8s/en-medium.wav"
+      },
+      {
+        "id": "de-long",
+        "first": {
+          "case": "de-long",
+          "index": 0,
+          "ms": 2866.2637000009418,
+          "ttfa_ms": null,
+          "chunks": null,
+          "samples": 793027,
+          "rate": 44100,
+          "peak_bytes": 587837440
+        },
+        "first_request": false,
+        "warmups": [
+          {
+            "case": "de-long",
+            "index": 1,
+            "ms": 2855.8285000026226,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 626606080
+          },
+          {
+            "case": "de-long",
+            "index": 2,
+            "ms": 2858.6290000006557,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 626606080
+          }
+        ],
+        "measured": [
+          {
+            "case": "de-long",
+            "index": 3,
+            "ms": 2919.463700003922,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 626606080
+          },
+          {
+            "case": "de-long",
+            "index": 4,
+            "ms": 2862.500900000334,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 626606080
+          },
+          {
+            "case": "de-long",
+            "index": 5,
+            "ms": 2835.64999999851,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 626606080
+          },
+          {
+            "case": "de-long",
+            "index": 6,
+            "ms": 2844.261100001633,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 626606080
+          },
+          {
+            "case": "de-long",
+            "index": 7,
+            "ms": 2851.6921000033617,
+            "ttfa_ms": null,
+            "chunks": null,
+            "samples": 793027,
+            "rate": 44100,
+            "peak_bytes": 626606080
+          }
+        ],
+        "peak_bytes": 626606080,
+        "pcm_sha256": "6e4dfccf3f77ea8a586ebdfe6db0643287844460a47e8e9c68baf4b29c38aa16",
+        "peak": 0.4845123589038849,
+        "clipping_ratio": 0.0,
+        "silence_ratio": 0.19154707216778244,
+        "nan_inf": 0,
+        "wav": "audio/main-01-original-fp32-4t-8s/de-long.wav"
+      }
+    ]
+  }
+}

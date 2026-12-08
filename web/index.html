@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ec">
+    <title>P-Run · Local neural inference</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+    <main>
+        <header class="page-header">
+            <div>
+                <h1>P-Run</h1>
+                <p>Run more. Use less. · Rust &amp; WebAssembly · PRK v1</p>
+            </div>
+            <a href="https://github.com/314rock/P-Run" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </header>
+
+        <div class="card">
+            <section class="model" aria-label="Model">
+                <div class="model-row">
+                    <select id="model-profile" aria-label="Model profile" disabled>
+                        <option value="compact" selected>Supertonic 3 Compact · 78 MiB</option>
+                    </select>
+                    <button type="button" id="load-model" disabled>Load</button>
+                    <button type="button" id="choose-file">Local .prk</button>
+                    <input type="file" id="model-file" accept=".prk" hidden>
+                    <p id="model-status" role="status"></p>
+                </div>
+                <progress id="load-progress" aria-label="Model loading progress" hidden></progress>
+            </section>
+
+            <form id="synthesis-form" aria-label="Speech synthesis">
+                <textarea id="speech-text" aria-label="Text to speak" rows="2" required>Hello, world! Today is a beautiful day.</textarea>
+                <div class="settings">
+                    <label>Language <select id="language"></select></label>
+                    <label>Voice <select id="voice"></select></label>
+                    <label>Backend
+                        <select id="mode">
+                            <option value="float">Float</option>
+                            <option value="w4a8-asym">W4A8 Asym</option>
+                            <option value="w4a8-sym" selected>W4A8 Sym</option>
+                        </select>
+                    </label>
+                    <label>Steps
+                        <select id="steps">
+                            <option value="8">8</option>
+                            <option value="6" selected>6</option>
+                            <option value="5">5</option>
+                        </select>
+                    </label>
+                </div>
+                <details class="runtime-advanced">
+                    <summary>Runtime settings (Smart Auto)</summary>
+                    <div class="runtime-controls">
+                        <label>WASM Build
+                            <select id="runtime-simd">
+                                <option value="auto" selected>Auto (Smart)</option>
+                                <option value="simd128">SIMD128</option>
+                                <option value="relaxed-simd">Relaxed SIMD</option>
+                                <option value="relaxed-sdot">Experimental SDOT</option>
+                            </select>
+                        </label>
+                        <label>Threads
+                            <select id="runtime-threads">
+                                <option value="auto" selected>Auto (Smart)</option>
+                                <option value="1">1 thread</option>
+                                <option value="2">2 threads</option>
+                                <option value="4">4 threads</option>
+                            </select>
+                        </label>
+                        <button type="button" id="recalibrate">Recalibrate</button>
+                    </div>
+                </details>
+                <div class="actions">
+                    <button class="primary" type="submit" id="synthesize" disabled>Speak</button>
+                    <button type="button" id="replay" disabled>Replay</button>
+                    <p id="speech-status" role="status"></p>
+                </div>
+            </form>
+
+            <section class="measurements" aria-label="Metrics">
+                <dl class="metric-grid">
+                    <div><dt>Synthesis</dt><dd id="synthesis-ms">—</dd></div>
+                    <div><dt><abbr title="Real-time factor, the synthesis time divided by the audio duration">RTF</abbr></dt><dd id="rtf">—</dd></div>
+                    <div><dt>WASM Memory</dt><dd id="memory">—</dd></div>
+                    <div><dt>Build</dt><dd id="build">—</dd></div>
+                </dl>
+                <dl class="metric-details">
+                    <div><dt>Load:</dt><dd id="load-ms">—</dd></div>
+                    <div><dt>TTFA:</dt><dd id="ttfa-ms">—</dd></div>
+                    <div><dt>Runtime:</dt><dd id="runtime-source">—</dd></div>
+                    <div><dt>Run:</dt><dd id="synthesis-kind">—</dd></div>
+                    <div><dt>Mode:</dt><dd id="synthesis-mode">—</dd></div>
+                    <div><dt>Audio:</dt><dd id="duration">—</dd></div>
+                </dl>
+            </section>
+        </div>
+
+        <footer>Supertonic 3 (Supertone Inc., <a href="./model-license.txt">OpenRAIL-M</a>) · HolosTTS (patriotyk, MIT) · <a href="./model-notice.txt">Provenance</a></footer>
+        <noscript>Enable JavaScript to run the demo.</noscript>
+    </main>
+</body>
+</html>

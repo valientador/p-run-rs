@@ -1,0 +1,109 @@
+name: Build and deploy browser demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+env:
+  RUSTUP_TOOLCHAIN: 1.100.0
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6.0.3
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Cache pinned PRK fixtures
+        uses: actions/cache@v5
+        with:
+          path: web/assets/*.prk
+          key: prk-${{ hashFiles('web/profiles.mjs') }}
+
+      - name: Verify pinned models and generate the catalogue
+        run: |
+          node scripts/prepare-pages-models.mjs
+          echo "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f  web/model-license.txt" | sha256sum --check
+
+      - name: Test streaming loader and build WASM
+        run: |
+          node --test scripts/test-web.mjs
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          rustup toolchain install "$(cat scripts/wasm-nightly.txt)" --profile minimal --target wasm32-unknown-unknown --component rust-src
+          python3 scripts/build-web.py --require-threads
+
+      - name: Smoke-test all 11 PRK profiles on both WASM builds
+        run: |
+          node --input-type=module -e '
+            import { PROFILES } from "./web/profiles.mjs";
+            for (const {file, arch} of Object.values(PROFILES)) {
+              const holos = arch === "holos-v1";
+              console.log(file, holos ? 24000 : 44100, holos ? "Speaker_0" : "M1");
+            }
+          ' > "$RUNNER_TEMP/model-smoke.txt"
+          for build in simd128 relaxed-simd; do
+            while read -r file rate voice; do
+              node --expose-gc scripts/benchmark-wasm.mjs "web/assets/p-run-$build.wasm" \
+                "web/assets/$file" 0 0 "Приві́т, сві́те!" - --session --single-instance --voice "$voice" \
+                > "$RUNNER_TEMP/smoke-$build-$file.json"
+              node -e '
+                const [result, build, profile, expectedRate] = process.argv.slice(1);
+                const { samples, sample_rate } = require(result);
+                if (!Number.isInteger(samples) || samples <= 0 || sample_rate !== Number(expectedRate)) {
+                  throw new Error(`Invalid PCM from ${build}/${profile}`);
+                }
+                console.log(`${build}/${profile}: ${samples} samples at ${sample_rate} Hz`);
+              ' "$RUNNER_TEMP/smoke-$build-$file.json" "$build" "$file" "$rate"
+            done < "$RUNNER_TEMP/model-smoke.txt"
+          done
+
+      - uses: ./.github/actions/test-wasm-pcm
+
+      - name: Assemble site
+        run: |
+          site="$RUNNER_TEMP/p-run-site"
+          mkdir -p "$site/assets"
+          cp web/{.nojekyll,index.html,styles.css,demo.mjs,sw.js,p-run.mjs,p-run.d.mts,auto.mjs,runtime.mjs,segmenter.mjs,player.mjs,profiles.mjs,cache.mjs,worker.mjs,wasm-worker.mjs,model-license.txt,model-notice.txt,ipa-uk-license.txt} "$site/"
+          cp LICENSE "$site/engine-license.txt"
+          cp web/assets/{p-run-simd128.wasm,p-run-relaxed-simd.wasm,p-run-relaxed-sdot.wasm,p-run-simd128-threads.wasm,p-run-relaxed-simd-threads.wasm,p-run-relaxed-sdot-threads.wasm} "$site/assets/"
+          cp web/assets/models.json "$site/assets/"
+          models_sha="$(sha256sum web/assets/models.json | cut -d ' ' -f1)"
+          sed -i "s/__PRUN_BUILD__/$GITHUB_SHA/; s/__PRUN_MODELS_SHA__/$models_sha/" "$site/sw.js"
+          total="$(find "$site" -type f -printf '%s\n' | awk '{bytes += $1} END {printf "%.0f", bytes}')"
+          echo "Published site: $total bytes"
+          test "$total" -lt 1000000000
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/p-run-site
+          include-hidden-files: true
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

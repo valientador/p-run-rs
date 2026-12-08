@@ -1,0 +1,48 @@
+[package]
+name = "p-run"
+version = "0.1.0-alpha"
+edition = "2021"
+rust-version = "1.88"
+description = "Lightweight, dependency-free neural inference in Rust and WebAssembly"
+license = "Apache-2.0"
+repository = "https://github.com/314rock/P-Run"
+homepage = "https://314rock.github.io/P-Run/"
+
+[lib]
+name = "p_run"
+crate-type = ["rlib", "staticlib"]
+
+[[bin]]
+name = "p-run"
+path = "src/bin/p-run.rs"
+
+[features]
+default = ["supertonic", "holos"]
+supertonic = []
+holos = []
+c-api = []
+profiling = []
+wasm-profile = ["profiling"]
+wasm-kernel-tests = []
+wasm-relaxed-sdot = []
+
+[[example]]
+name = "benchmark"
+required-features = ["supertonic"]
+
+[[example]]
+name = "comparative_bench"
+required-features = ["supertonic"]
+
+[[example]]
+name = "holos_verify"
+required-features = ["holos"]
+
+[[example]]
+name = "holos_bench"
+required-features = ["holos"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

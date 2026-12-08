@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-and-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.3
+
+      - name: Install Rust toolchain and cross targets
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.100.0'
+          targets: wasm32-unknown-unknown,aarch64-unknown-linux-gnu
+
+      - name: Run native Rust unit tests (Universal, Supertonic, Holos)
+        run: |
+          cargo test --release
+          cargo test --release --no-default-features --features supertonic
+          cargo test --release --no-default-features --features holos
+
+      - name: Check ARM64 C API target
+        run: cargo check --release --target aarch64-unknown-linux-gnu --features c-api
+
+      - name: Check scalar WASM target
+        run: cargo check --release --target wasm32-unknown-unknown --features c-api --lib
+
+      - name: Build production and kernel-test WASM binaries
+        run: |
+          rustup toolchain install "$(cat scripts/wasm-nightly.txt)" --profile minimal --target wasm32-unknown-unknown --component rust-src
+          python3 scripts/build-web.py --require-threads
+          RUSTFLAGS="-C target-feature=+simd128" \
+            cargo rustc --release --target wasm32-unknown-unknown \
+            --target-dir target/test-simd128 --features c-api,wasm-kernel-tests --lib --crate-type=cdylib
+          RUSTFLAGS="-C target-feature=+simd128,+relaxed-simd" \
+            cargo rustc --release --target wasm32-unknown-unknown \
+            --target-dir target/test-relaxed --features c-api,wasm-kernel-tests --lib --crate-type=cdylib
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run browser SDK and WASM kernel regression tests
+        run: |
+          node --test scripts/test-web.mjs
+          node --test scripts/test-wasm-kernels.mjs
+
+      - uses: ./.github/actions/test-wasm-pcm

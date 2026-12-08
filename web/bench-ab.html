@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P-Run Unified WASM Benchmark (A–E)</title>
+<style>
+  body { font: 14px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; max-width: 980px; margin: 16px auto; padding: 0 12px; color: #111; background: #fafafa; }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; background: #fff; }
+  legend { font-weight: 600; padding: 0 4px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0; }
+  label { display: inline-flex; align-items: center; gap: 6px; }
+  input[type="text"], select, input[type="number"] { font: inherit; padding: 4px 6px; border: 1px solid #bbb; border-radius: 4px; }
+  input[type="text"] { min-width: 220px; flex: 1; }
+  button { font: inherit; font-weight: 600; padding: 8px 14px; border: 1px solid #222; border-radius: 6px; background: #111; color: #fff; cursor: pointer; }
+  button.sec { background: #fff; color: #111; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .warn { background: #fff8e1; border: 1px solid #e6c25b; border-radius: 6px; padding: 8px 10px; margin: 0 0 12px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0 12px; background: #fff; }
+  th, td { border: 1px solid #ddd; padding: 5px 6px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  .good { color: #0a7a28; font-weight: 600; }
+  .bad { color: #b42318; font-weight: 600; }
+  .skip { color: #666; font-style: italic; }
+  pre { background: #111; color: #eaeaea; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 12px; max-height: 240px; }
+  .caps { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre-wrap; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>P-Run Unified WASM Benchmark: A (v0.3.0) / B (Stage 1) / C (SDOT) / D (2t) / E (4t)</h1>
+
+<div id="isoWarn" class="warn" style="display:none"></div>
+
+<fieldset>
+  <legend>Device &amp; WebAssembly Capabilities</legend>
+  <div id="caps" class="caps">Probing...</div>
+</fieldset>
+
+<fieldset>
+  <legend>Configuration</legend>
+  <div class="row">
+    <label>Mode
+      <select id="mode">
+        <option value="w4a8-sym" selected>w4a8-sym (browser default)</option>
+        <option value="w4a8-asym">w4a8-asym</option>
+        <option value="float">float</option>
+      </select>
+    </label>
+    <label>Steps
+      <select id="steps">
+        <option value="8" selected>8 (ref)</option>
+        <option value="5">5</option>
+      </select>
+    </label>
+    <label>Threads WASM
+      <select id="threadsBuild">
+        <option value="simd128" selected>simd128-threads (universal)</option>
+        <option value="relaxed-sdot">relaxed-sdot-threads (ARM64 SDOT)</option>
+      </select>
+    </label>
+    <label>Warmup <input id="warmup" type="number" value="2" min="0" max="10" style="width:54px"></label>
+    <label>Runs <input id="runs" type="number" value="5" min="1" max="30" style="width:54px"></label>
+  </div>
+  <div class="row">
+    Variants:
+    <label><input type="checkbox" class="varBox" value="A" checked> A: Original v0.3.0-alpha (1t)</label>
+    <label><input type="checkbox" class="varBox" value="B" checked> B: Stage 1 SIMD128 (1t)</label>
+    <label><input type="checkbox" class="varBox" value="C" checked> C: ARM64 Relaxed SDOT (1t)</label>
+    <label><input type="checkbox" class="varBox" value="D" checked> D: WASM Threads (2t)</label>
+    <label><input type="checkbox" class="varBox" value="E" checked> E: WASM Threads (4t)</label>
+  </div>
+  <div class="row">
+    Cases:
+    <label><input type="checkbox" class="caseBox" value="uk-short" checked> uk-short (4s)</label>
+    <label><input type="checkbox" class="caseBox" value="en-medium" checked> en-medium (10s)</label>
+    <label><input type="checkbox" class="caseBox" value="de-long" checked> de-long (18s)</label>
+    <label><input type="checkbox" class="caseBox" value="stream-4sent" checked> stream-4sent (TTFA)</label>
+  </div>
+  <div class="row">
+    <label>Model (.prk) URL <input id="modelUrl" type="text" value="./assets/supertonic-3-compact.prk"></label>
+    <input id="modelFile" type="file" accept=".prk">
+  </div>
+  <div class="row">
+    <button id="runBtn">Run Unified A–E Suite</button>
+    <button id="stopBtn" class="sec" disabled>Stop</button>
+    <button id="copyBtn" class="sec" disabled>Copy JSON</button>
+    <button id="dlBtn" class="sec" disabled>Download JSON</button>
+  </div>
+</fieldset>
+
+<div id="statusWrap" class="scroll"></div>
+<div id="tableWrap" class="scroll"></div>
+<pre id="log">Ready.</pre>
+<textarea id="jsonOut" readonly rows="8" style="width:100%;box-sizing:border-box;font:12px ui-monospace,monospace;display:none;margin-top:8px;"></textarea>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const logEl = $("log");
+const log = (msg) => { logEl.textContent += `\n${msg}`; logEl.scrollTop = logEl.scrollHeight; };
+
+function wasmValid(params, results, body) {
+  const bytes = Uint8Array.of(
+    0, 97, 115, 109, 1, 0, 0, 0,
+    1, 4 + params.length + results.length, 1, 0x60, params.length, ...params, results.length, ...results,
+    3, 2, 1, 0,
+    10, body.length + 2, 1, body.length, ...body,
+  );
+  return WebAssembly.validate(bytes);
+}
+
+function probeCaps() {
+  const simd128 = wasmValid([0x7b, 0x7b], [0x7b], [0, 0x20, 0, 0x20, 1, 0xfd, 0x0e, 0x0b]);
+  const relaxedSwizzle = wasmValid([0x7b, 0x7b], [0x7b], [0, 0x20, 0, 0x20, 1, 0xfd, 0x80, 0x02, 0x0b]);
+  const relaxedMadd = wasmValid([0x7b, 0x7b, 0x7b], [0x7b], [0, 0x20, 0, 0x20, 1, 0x20, 2, 0xfd, 0x85, 0x02, 0x0b]);
+  const relaxedDotI16 = wasmValid([0x7b, 0x7b], [0x7b], [0, 0x20, 0, 0x20, 1, 0xfd, 0x92, 0x02, 0x0b]);
+  const relaxedDotI32Add = wasmValid([0x7b, 0x7b, 0x7b], [0x7b], [0, 0x20, 0, 0x20, 1, 0x20, 2, 0xfd, 0x93, 0x02, 0x0b]);
+  let sharedMemory = false;
+  try {
+    sharedMemory = typeof SharedArrayBuffer === "function"
+      && (new WebAssembly.Memory({ initial: 1, maximum: 1, shared: true }).buffer instanceof SharedArrayBuffer);
+  } catch {}
+  return {
+    userAgent: navigator.userAgent,
+    platform: navigator.platform || "",
+    hardwareConcurrency: navigator.hardwareConcurrency || null,
+    deviceMemory: navigator.deviceMemory || null,
+    isSecureContext: Boolean(self.isSecureContext),
+    crossOriginIsolated: Boolean(self.crossOriginIsolated),
+    sharedMemory,
+    simd128,
+    relaxedSwizzle,
+    relaxedMadd,
+    relaxedDotI16,
+    relaxedDotI32Add,
+  };
+}
+
+const caps = probeCaps();
+$("caps").textContent = JSON.stringify(caps, null, 2);
+
+if (!caps.crossOriginIsolated || !caps.sharedMemory) {
+  const w = $("isoWarn");
+  w.style.display = "block";
+  w.textContent = !caps.isSecureContext
+    ? "Note: Page opened over non-HTTPS LAN origin (isSecureContext=false). Browsers disable SharedArrayBuffer on plain HTTP IPs, so D (2t) and E (4t) will auto-skip while A/B/C run normally. For D & E, open via https:// or http://localhost (e.g. via SSH/USB port forwarding)."
+    : "Note: crossOriginIsolated / SharedArrayBuffer unavailable. Variants D (2t) and E (4t) will auto-skip; A/B/C will run normally.";
+}
+if (!caps.relaxedDotI32Add) {
+  $("threadsBuild").value = "simd128";
+}
+
+function getVariantSpecs() {
+  const tb = $("threadsBuild").value;
+  const threadUrl = tb === "relaxed-sdot"
+    ? "./assets/p-run-relaxed-sdot-threads.wasm"
+    : "./assets/p-run-simd128-threads.wasm";
+  const needSdotForThreads = tb === "relaxed-sdot";
+  return [
+    { id: "A", label: "Original v0.3.0-alpha (1t)", url: "./assets/bench/base-simd128.wasm", threads: 1, needs: ["simd128"] },
+    { id: "B", label: "Stage 1 SIMD128 (1t)", url: "./assets/p-run-simd128.wasm", threads: 1, needs: ["simd128"] },
+    { id: "C", label: "ARM64 Relaxed SDOT (1t)", url: "./assets/p-run-relaxed-sdot.wasm", threads: 1, needs: ["simd128", "relaxedDotI32Add"] },
+    { id: "D", label: `WASM Threads 2t (${tb})`, url: threadUrl, threads: 2, needs: needSdotForThreads ? ["simd128", "relaxedDotI32Add", "threads"] : ["simd128", "threads"] },
+    { id: "E", label: `WASM Threads 4t (${tb})`, url: threadUrl, threads: 4, needs: needSdotForThreads ? ["simd128", "relaxedDotI32Add", "threads"] : ["simd128", "threads"] },
+  ];
+}
+
+function checkSupport(spec) {
+  for (const req of spec.needs) {
+    if (req === "simd128" && !caps.simd128) return "Browser lacks WebAssembly SIMD128";
+    if (req === "relaxedDotI32Add" && !caps.relaxedDotI32Add) return "Browser lacks Relaxed SIMD SDOT (i32x4.relaxed_dot_i8x16_i7x16_add_s)";
+    if (req === "threads") {
+      if (!caps.crossOriginIsolated) return "crossOriginIsolated=false (requires COOP+COEP over HTTPS or localhost)";
+      if (!caps.sharedMemory) return "SharedArrayBuffer / shared WebAssembly.Memory unavailable";
+    }
+  }
+  return null;
+}
+
+const COORD_WORKER_SRC = `
+const BACKENDS = { "float": 0, "w4a8-asym": 1, "w4a8-sym": 2 };
+const STACK_SIZE = 256 * 1024;
+const MAX_PAGES = 16384;
+const CASES = {
+  "uk-short": { lang: "uk", text: "Привіт, світе! Сьогодні чудовий день." },
+  "en-medium": { lang: "en", text: "A gentle breeze moved through the open window. Local speech synthesis runs directly on your device without sending any audio or text to a remote server." },
+  "de-long": { lang: "de", text: "Künstliche Intelligenz verändert die Art und Weise, wie Menschen mit Computern kommunizieren. Moderne Sprachmodelle können Texte verstehen und natürliche Sprache erzeugen. Besonders wichtig sind dabei Geschwindigkeit, Datenschutz und ein möglichst geringer Speicherverbrauch." },
+  "stream-4sent": { lang: "uk", text: "Привіт, світе! Сьогодні чудовий день. Локальний синтез мовлення працює прямо у браузері без сервера. Звук починається вже після першого речення.", stream: true },
+};
+
+function stats(vals) {
+  const s = vals.slice().sort((a, b) => a - b);
+  const n = s.length;
+  const med = n % 2 === 1 ? s[(n - 1) >> 1] : (s[n / 2 - 1] + s[n / 2]) / 2;
+  const p95 = s[Math.min(n - 1, Math.ceil(0.95 * n) - 1)];
+  const mean = vals.reduce((a, b) => a + b, 0) / n;
+  const sd = Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / Math.max(1, n - 1));
+  return { n, median: +med.toFixed(2), p95: +p95.toFixed(2), min: +s[0].toFixed(2), max: +s[n - 1].toFixed(2), cv_pct: +((sd / mean) * 100).toFixed(2), raw: vals.map((x) => +x.toFixed(2)) };
+}
+
+let releaseResolver = null;
+self.addEventListener("message", (ev) => {
+  if (ev.data && ev.data.type === "helpers-released" && releaseResolver) {
+    const r = releaseResolver;
+    releaseResolver = null;
+    r();
+  }
+});
+
+async function runVariant({ spec, wasmBytes, modelBytes, mode, steps, warmup, runs, caseIds }) {
+  const modeCode = BACKENDS[mode];
+  const threaded = spec.threads > 1;
+  const mod = await WebAssembly.compile(wasmBytes);
+  let memory = null;
+  let instance;
+  if (threaded) {
+    memory = new WebAssembly.Memory({ initial: 256, maximum: MAX_PAGES, shared: true });
+    instance = new WebAssembly.Instance(mod, { env: { memory } });
+    if (typeof instance.exports.p_run_wasm_threads_supported !== "function" || instance.exports.p_run_wasm_threads_supported() !== 1) {
+      throw new Error("WASM binary does not support shared-memory threads");
+    }
+  } else {
+    instance = new WebAssembly.Instance(mod, {});
+    memory = instance.exports.memory;
+  }
+  const e = instance.exports;
+  const alloc = (sz) => { const p = e.p_run_alloc(sz) >>> 0; if (!p) throw new Error("p_run_alloc failed"); return p; };
+  const allocAligned = (sz, align) => {
+    const a = Math.max(16, align || 16);
+    const total = sz + a;
+    const raw = alloc(total);
+    return { raw, total, aligned: (raw + a - 1) & ~(a - 1) };
+  };
+
+  const mp = alloc(modelBytes.byteLength);
+  new Uint8Array(memory.buffer, mp, modelBytes.byteLength).set(modelBytes);
+  const model = e.p_run_init_owned(mp, modelBytes.byteLength) >>> 0;
+  if (!model) throw new Error("p_run_init_owned failed");
+
+  const session = (modeCode
+    ? e.p_run_session_new_with_backend(model, spec.threads, modeCode)
+    : e.p_run_session_new(model, spec.threads)) >>> 0;
+  if (!session) { e.p_run_free(model); throw new Error("p_run_session_new failed"); }
+
+  const helperAllocs = [];
+  let activeThreads = 1;
+  if (threaded) {
+    const helperCount = spec.threads - 1;
+    const tlsSize = e.__tls_size ? Number(e.__tls_size.value) : 0;
+    const tlsAlign = e.__tls_align ? Number(e.__tls_align.value) : 16;
+    const jobs = [];
+    for (let i = 0; i < helperCount; i++) {
+      const handle = e.p_run_session_worker_handle(session) >>> 0;
+      if (!handle) throw new Error("p_run_session_worker_handle returned null");
+      const stack = allocAligned(STACK_SIZE, 16);
+      const stackTop = (stack.aligned + STACK_SIZE) & ~15;
+      helperAllocs.push(stack);
+      let tlsPtr = 0;
+      if (tlsSize > 0) {
+        const tls = allocAligned(tlsSize, tlsAlign);
+        helperAllocs.push(tls);
+        tlsPtr = tls.aligned;
+      }
+      jobs.push({ handle, stackTop, tlsPtr });
+    }
+    // Delegate helper Worker creation to main thread so iOS Safari never needs nested Workers.
+    self.postMessage({ type: "spawn-helpers", module: mod, memory, jobs });
+    const deadline = performance.now() + 10000;
+    while (e.p_run_session_ready_workers(session) < helperCount) {
+      if (performance.now() > deadline) {
+        throw new Error("Timed out waiting for helper workers (" + e.p_run_session_ready_workers(session) + "/" + helperCount + ")");
+      }
+      await new Promise((r) => setTimeout(r, 4));
+    }
+    activeThreads = 1 + (e.p_run_session_ready_workers(session) >>> 0);
+  }
+
+  const enc = new TextEncoder();
+  const mkStr = (s) => { const b = enc.encode(s + "\\0"); const p = alloc(b.length); new Uint8Array(memory.buffer, p, b.length).set(b); return [p, b.length]; };
+  const opts = allocAligned(24, 8);
+  const outPtr = alloc(12);
+  const dv = new DataView(memory.buffer, opts.aligned, 24);
+  dv.setUint32(0, steps, true);
+  dv.setFloat32(4, 1.05, true);
+  dv.setBigUint64(8, 42n, true);
+  dv.setUint32(16, spec.threads, true);
+
+  const caseResults = {};
+  const pcms = {};
+  try {
+    for (const cid of caseIds) {
+      const c = CASES[cid];
+      self.postMessage({ type: "log", msg: "[" + spec.id + "] " + cid + " (" + activeThreads + "t, " + warmup + "w+" + runs + "r)..." });
+      const strs = [mkStr(c.text), mkStr(c.lang), mkStr("M1")];
+      const [tp, lp, vp] = strs.map(([p]) => p);
+      try {
+        if (c.stream) {
+          const chunkOut = alloc(24);
+          try {
+            const ttfas = [], totals = [];
+            let chunks = 0, totalSamples = 0, memBytes = 0;
+            for (let i = 0; i < warmup + runs; i++) {
+              const t0 = performance.now();
+              const h = e.p_run_stream_new(session, tp, lp, vp, opts.aligned) >>> 0;
+              if (!h) throw new Error("p_run_stream_new failed");
+              let ttfa = null, curChunks = 0, curSamples = 0;
+              try {
+                for (;;) {
+                  const st = e.p_run_stream_next(h, chunkOut);
+                  if (st === 1) break;
+                  if (st !== 0) throw new Error("stream_next failed: " + st);
+                  if (ttfa === null) ttfa = performance.now() - t0;
+                  const cdv = new DataView(memory.buffer, chunkOut, 24);
+                  curSamples += cdv.getUint32(4, true);
+                  curChunks++;
+                  if (cdv.getUint32(20, true) !== 0) break;
+                }
+              } finally { e.p_run_stream_free(h); }
+              const totalMs = performance.now() - t0;
+              chunks = curChunks; totalSamples = curSamples; memBytes = memory.buffer.byteLength;
+              if (i >= warmup) { ttfas.push(ttfa); totals.push(totalMs); }
+            }
+            const durS = totalSamples / 44100;
+            const stTot = stats(totals), stTtfa = stats(ttfas);
+            caseResults[cid] = {
+              stream: true, chunks, duration_s: +durS.toFixed(2),
+              latency: stTot, ttfa: stTtfa,
+              rtf: +(stTot.median / (durS * 1000)).toFixed(4),
+              mem_mib: +(memBytes / 1048576).toFixed(2),
+            };
+          } finally { e.p_run_free_bytes(chunkOut, 24); }
+        } else {
+          const times = [];
+          let samples = 0, sr = 44100, memBytes = 0, nonFinite = 0;
+          for (let i = 0; i < warmup + runs; i++) {
+            const t0 = performance.now();
+            const st = e.p_run_session_synthesize_pcm(session, tp, lp, vp, opts.aligned, outPtr);
+            const ms = performance.now() - t0;
+            if (st !== 0) throw new Error("synth failed: " + st);
+            const odv = new DataView(memory.buffer, outPtr, 12);
+            const ptr = odv.getUint32(0, true);
+            samples = odv.getUint32(4, true);
+            sr = odv.getUint32(8, true);
+            memBytes = memory.buffer.byteLength;
+            if (i === 0) {
+              const pcm = new Float32Array(memory.buffer, ptr, samples).slice();
+              for (let k = 0; k < pcm.length; k++) if (!Number.isFinite(pcm[k])) nonFinite++;
+              pcms[cid] = pcm;
+            }
+            if (i >= warmup) times.push(ms);
+          }
+          const durS = samples / sr;
+          const stLat = stats(times);
+          caseResults[cid] = {
+            stream: false, duration_s: +durS.toFixed(2),
+            latency: stLat,
+            rtf: +(stLat.median / (durS * 1000)).toFixed(4),
+            mem_mib: +(memBytes / 1048576).toFixed(2),
+            non_finite: nonFinite,
+          };
+        }
+      } finally {
+        for (const [p, l] of strs) e.p_run_free_bytes(p, l);
+      }
+    }
+  } finally {
+    e.p_run_free_bytes(opts.raw, opts.total);
+    e.p_run_free_bytes(outPtr, 12);
+    e.p_run_session_free(session);
+    if (threaded) {
+      await new Promise((resolve) => {
+        releaseResolver = resolve;
+        self.postMessage({ type: "release-helpers" });
+      });
+      for (const a of helperAllocs) e.p_run_free_bytes(a.raw, a.total);
+    }
+    e.p_run_free(model);
+  }
+  return { activeThreads, caseResults, pcms };
+}
+
+self.addEventListener("message", async (ev) => {
+  if (!ev.data || ev.data.type !== "run") return;
+  try {
+    const out = await runVariant(ev.data);
+    const transfers = Object.values(out.pcms).map((p) => p.buffer);
+    self.postMessage({ type: "done", activeThreads: out.activeThreads, caseResults: out.caseResults, pcms: out.pcms }, transfers);
+  } catch (err) {
+    self.postMessage({ type: "error", message: String(err && err.stack ? err.stack : err) });
+  }
+});
+`;
+
+let activeCoord = null;
+let activeHelpers = [];
+let stopped = false;
+let lastReport = null;
+
+function killAllWorkers() {
+  if (activeCoord) { try { activeCoord.terminate(); } catch {} activeCoord = null; }
+  for (const h of activeHelpers) { try { h.worker.terminate(); } catch {} }
+  activeHelpers = [];
+}
+
+function runVariantInWorker(spec, wasmBytes, modelBytes, cfg) {
+  return new Promise((resolve, reject) => {
+    const blob = new Blob([COORD_WORKER_SRC], { type: "text/javascript" });
+    const blobUrl = URL.createObjectURL(blob);
+    const coord = new Worker(blobUrl);
+    activeCoord = coord;
+    const helperUrl = new URL("./wasm-worker.mjs", location.href).href;
+
+    const cleanup = () => {
+      URL.revokeObjectURL(blobUrl);
+      try { coord.terminate(); } catch {}
+      if (activeCoord === coord) activeCoord = null;
+    };
+
+    coord.onmessage = async (ev) => {
+      const m = ev.data;
+      if (m.type === "log") {
+        log(m.msg);
+      } else if (m.type === "spawn-helpers") {
+        activeHelpers = [];
+        for (const job of m.jobs) {
+          const w = new Worker(helperUrl, { type: "module" });
+          const exited = new Promise((res) => {
+            w.addEventListener("message", ({ data }) => {
+              if (data?.status === "exited" || data?.status === "error") res(data);
+            }, { once: true });
+            w.addEventListener("error", () => res({ status: "error" }), { once: true });
+          });
+          activeHelpers.push({ worker: w, exited });
+          w.postMessage({ module: m.module, memory: m.memory, ...job });
+        }
+      } else if (m.type === "release-helpers") {
+        const list = activeHelpers;
+        activeHelpers = [];
+        await Promise.race([
+          Promise.allSettled(list.map((h) => h.exited)),
+          new Promise((r) => setTimeout(r, 300)),
+        ]);
+        for (const h of list) { try { h.worker.terminate(); } catch {} }
+        coord.postMessage({ type: "helpers-released" });
+      } else if (m.type === "done") {
+        cleanup();
+        resolve(m);
+      } else if (m.type === "error") {
+        cleanup();
+        for (const h of activeHelpers) { try { h.worker.terminate(); } catch {} }
+        activeHelpers = [];
+        reject(new Error(m.message));
+      }
+    };
+    coord.onerror = (err) => {
+      cleanup();
+      reject(new Error(err.message || "Coordinator worker error"));
+    };
+    // Clone wasmBytes/modelBytes view for transfer without neutering shared modelBytes buffer.
+    const wCopy = wasmBytes.slice();
+    const mCopy = modelBytes.slice();
+    coord.postMessage(
+      { type: "run", spec, wasmBytes: wCopy, modelBytes: mCopy, ...cfg },
+      [wCopy.buffer, mCopy.buffer],
+    );
+  });
+}
+
+function comparePcm(ref, cur) {
+  if (!ref || !cur) return { exact: null, maxAbs: null };
+  if (ref.length !== cur.length) return { exact: false, maxAbs: Infinity };
+  let exact = true, maxAbs = 0;
+  for (let i = 0; i < ref.length; i++) {
+    const d = Math.abs(ref[i] - cur[i]);
+    if (d !== 0) exact = false;
+    if (d > maxAbs) maxAbs = d;
+  }
+  return { exact, maxAbs };
+}
+
+function renderStatus(variants) {
+  const html = [
+    `<table><thead><tr><th>ID</th><th>Variant</th><th>Threads</th><th>Status</th><th>Details</th></tr></thead><tbody>`,
+    ...variants.map((v) => {
+      const cls = v.status === "ok" ? "good" : (v.status === "skipped" ? "skip" : "bad");
+      const det = v.status === "ok"
+        ? `${(v.wasm_bytes / 1024).toFixed(1)} KiB (active ${v.active_threads}t)`
+        : (v.reason || "");
+      return `<tr><td><b>${v.id}</b></td><td>${v.label}</td><td>${v.threads}</td><td class="${cls}">${v.status}</td><td>${det}</td></tr>`;
+    }),
+    `</tbody></table>`,
+  ].join("");
+  $("statusWrap").innerHTML = html;
+}
+
+function renderMatrix(caseIds, variants, caseMap) {
+  const blocks = [];
+  for (const cid of caseIds) {
+    const base = caseMap[cid]?.A || caseMap[cid]?.B || null;
+    const rows = variants.map((v) => {
+      const r = caseMap[cid]?.[v.id];
+      if (!r) {
+        return `<tr><td><b>${v.id}</b></td><td>${v.label}</td><td colspan="7" class="skip">${v.status}: ${v.reason || "pending"}</td></tr>`;
+      }
+      const refMed = base ? base.latency.median : null;
+      const delta = refMed && v.id !== (caseMap[cid]?.A ? "A" : "B")
+        ? +(((r.latency.median - refMed) / refMed) * 100).toFixed(2)
+        : 0;
+      const spd = refMed ? +(refMed / r.latency.median).toFixed(2) : 1;
+      const cls = delta <= -3 ? "good" : (delta >= 3 ? "bad" : "");
+      const ttfa = r.stream ? `${r.ttfa.median} ms (P95 ${r.ttfa.p95})` : "-";
+      const chk = r.stream
+        ? `${r.chunks} chunks`
+        : (r.non_finite ? `NaN=${r.non_finite}` : (r.pcm_exact_vs_ref === true ? "BIT-EXACT" : (r.pcm_max_abs_vs_ref != null ? `maxAbs ${r.pcm_max_abs_vs_ref.toExponential(1)}` : "REF")));
+      return `<tr><td><b>${v.id}</b></td><td>${v.label}</td><td>${r.latency.median} ms</td><td>${r.latency.p95} ms</td><td class="${cls}">${delta === 0 ? "base" : `${delta > 0 ? "+" : ""}${delta}% (${spd}x)`}</td><td>${r.rtf}</td><td>${ttfa}</td><td>${r.mem_mib} MiB</td><td>${chk}</td></tr>`;
+    });
+    blocks.push(`<h3>${cid}</h3><table><thead><tr><th>ID</th><th>Variant</th><th>Median</th><th>P95</th><th>vs Ref</th><th>RTF</th><th>TTFA</th><th>Mem</th><th>Check</th></tr></thead><tbody>${rows.join("")}</tbody></table>`);
+  }
+  $("tableWrap").innerHTML = blocks.join("");
+}
+
+$("stopBtn").onclick = () => {
+  stopped = true;
+  killAllWorkers();
+  $("runBtn").disabled = false;
+  $("stopBtn").disabled = true;
+  log("Stopped.");
+};
+
+$("copyBtn").onclick = async () => {
+  if (!lastReport) return;
+  const text = JSON.stringify(lastReport, null, 2);
+  const ta = $("jsonOut");
+  ta.style.display = "block";
+  ta.value = text;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      log("JSON copied to clipboard.");
+      return;
+    }
+  } catch {}
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  const ok = document.execCommand && document.execCommand("copy");
+  log(ok ? "JSON copied (fallback)." : "Select and copy JSON from the box below.");
+};
+
+$("dlBtn").onclick = () => {
+  if (!lastReport) return;
+  const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `p-run-wasm-ae-${lastReport.meta.mode}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
+  a.click();
+};
+
+$("runBtn").onclick = async () => {
+  stopped = false;
+  $("runBtn").disabled = true;
+  $("stopBtn").disabled = false;
+  $("copyBtn").disabled = true;
+  $("dlBtn").disabled = true;
+  $("statusWrap").innerHTML = "";
+  $("tableWrap").innerHTML = "";
+  logEl.textContent = "Starting unified A–E benchmark...";
+
+  const selectedVars = new Set([...document.querySelectorAll(".varBox:checked")].map((x) => x.value));
+  const caseIds = [...document.querySelectorAll(".caseBox:checked")].map((x) => x.value);
+  if (!selectedVars.size || !caseIds.length) {
+    log("Select at least one variant and one case.");
+    $("runBtn").disabled = false; $("stopBtn").disabled = true;
+    return;
+  }
+
+  try {
+    let modelBytes;
+    const mf = $("modelFile").files && $("modelFile").files[0];
+    if (mf) {
+      log(`Loading model from file: ${mf.name}`);
+      modelBytes = new Uint8Array(await mf.arrayBuffer());
+    } else {
+      const mUrl = $("modelUrl").value.trim();
+      log(`Fetching model: ${mUrl}`);
+      const r = await fetch(mUrl);
+      if (!r.ok) throw new Error(`Model HTTP ${r.status}: ${mUrl}`);
+      modelBytes = new Uint8Array(await r.arrayBuffer());
+    }
+
+    const cfg = {
+      mode: $("mode").value,
+      steps: Number($("steps").value),
+      warmup: Number($("warmup").value),
+      runs: Number($("runs").value),
+      caseIds,
+    };
+
+    const specs = getVariantSpecs().filter((s) => selectedVars.has(s.id));
+    const wasmCache = new Map();
+    const variantsReport = [];
+    const caseMap = Object.fromEntries(caseIds.map((cid) => [cid, {}]));
+    const refPcms = {};
+
+    for (const spec of specs) {
+      if (stopped) break;
+      const skipReason = checkSupport(spec);
+      if (skipReason) {
+        log(`[${spec.id}] SKIPPED: ${skipReason}`);
+        variantsReport.push({ id: spec.id, label: spec.label, wasm_url: spec.url, threads: spec.threads, status: "skipped", reason: skipReason });
+        renderStatus(variantsReport);
+        continue;
+      }
+      try {
+        let wasmBytes = wasmCache.get(spec.url);
+        if (!wasmBytes) {
+          log(`[${spec.id}] Fetching ${spec.url}...`);
+          const wr = await fetch(spec.url);
+          if (!wr.ok) throw new Error(`WASM HTTP ${wr.status}: ${spec.url}`);
+          wasmBytes = new Uint8Array(await wr.arrayBuffer());
+          wasmCache.set(spec.url, wasmBytes);
+        }
+        const out = await runVariantInWorker(spec, wasmBytes, modelBytes, cfg);
+        for (const cid of caseIds) {
+          const r = out.caseResults[cid];
+          if (!r.stream) {
+            if (!refPcms[cid] && out.pcms[cid]) {
+              refPcms[cid] = out.pcms[cid];
+              r.pcm_exact_vs_ref = null;
+              r.pcm_max_abs_vs_ref = 0;
+            } else if (refPcms[cid] && out.pcms[cid]) {
+              const cmp = comparePcm(refPcms[cid], out.pcms[cid]);
+              r.pcm_exact_vs_ref = cmp.exact;
+              r.pcm_max_abs_vs_ref = cmp.maxAbs;
+            }
+          }
+          caseMap[cid][spec.id] = r;
+        }
+        variantsReport.push({
+          id: spec.id, label: spec.label, wasm_url: spec.url,
+          threads: spec.threads, active_threads: out.activeThreads,
+          wasm_bytes: wasmBytes.byteLength, status: "ok",
+        });
+        log(`[${spec.id}] Done (active ${out.activeThreads}t).`);
+      } catch (err) {
+        log(`[${spec.id}] ERROR: ${err.message}`);
+        variantsReport.push({
+          id: spec.id, label: spec.label, wasm_url: spec.url,
+          threads: spec.threads, status: "error", reason: err.message,
+        });
+      }
+      renderStatus(variantsReport);
+      renderMatrix(caseIds, variantsReport, caseMap);
+    }
+
+    // Attach delta_vs_ref / speedup_vs_ref to exported JSON.
+    for (const cid of caseIds) {
+      const refId = caseMap[cid].A ? "A" : (caseMap[cid].B ? "B" : null);
+      const refMed = refId ? caseMap[cid][refId].latency.median : null;
+      if (refMed) {
+        for (const [vid, r] of Object.entries(caseMap[cid])) {
+          r.ref_variant = refId;
+          r.delta_vs_ref_pct = +(((r.latency.median - refMed) / refMed) * 100).toFixed(2);
+          r.speedup_vs_ref = +(refMed / r.latency.median).toFixed(3);
+        }
+      }
+    }
+
+    lastReport = {
+      meta: {
+        date: new Date().toISOString(),
+        mode: cfg.mode,
+        steps: cfg.steps,
+        warmup: cfg.warmup,
+        runs: cfg.runs,
+        threads_build: $("threadsBuild").value,
+        model_bytes: modelBytes.byteLength,
+        capabilities: caps,
+      },
+      variants: variantsReport,
+      cases: caseMap,
+    };
+    const ta = $("jsonOut");
+    ta.style.display = "block";
+    ta.value = JSON.stringify(lastReport, null, 2);
+    $("copyBtn").disabled = false;
+    $("dlBtn").disabled = false;
+    log("Unified A–E benchmark complete. Use Copy JSON or Download JSON.");
+  } catch (err) {
+    log("FATAL: " + err.message);
+  } finally {
+    killAllWorkers();
+    $("runBtn").disabled = false;
+    $("stopBtn").disabled = true;
+  }
+};
+</script>
+</body>
+</html>

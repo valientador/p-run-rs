@@ -1,0 +1,63 @@
+{
+  "name": "@314rock/p-run",
+  "version": "0.1.0-alpha",
+  "description": "Zero-dependency browser SDK for P-Run local neural inference in WebAssembly (SIMD128, Relaxed SIMD, Threads, PRK v1).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./p-run.mjs",
+  "types": "./p-run.d.mts",
+  "exports": {
+    ".": {
+      "types": "./p-run.d.mts",
+      "import": "./p-run.mjs"
+    },
+    "./player": "./player.mjs",
+    "./profiles": "./profiles.mjs",
+    "./segmenter": "./segmenter.mjs",
+    "./auto": "./auto.mjs",
+    "./worker": "./worker.mjs",
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "p-run.mjs",
+    "p-run.d.mts",
+    "auto.mjs",
+    "worker.mjs",
+    "wasm-worker.mjs",
+    "runtime.mjs",
+    "segmenter.mjs",
+    "player.mjs",
+    "profiles.mjs",
+    "cache.mjs",
+    "assets/p-run-simd128.wasm",
+    "assets/p-run-relaxed-simd.wasm",
+    "assets/p-run-relaxed-sdot.wasm",
+    "assets/p-run-simd128-threads.wasm",
+    "assets/p-run-relaxed-simd-threads.wasm",
+    "assets/p-run-relaxed-sdot-threads.wasm",
+    "model-license.txt",
+    "model-notice.txt",
+    "ipa-uk-license.txt",
+    "README.md"
+  ],
+  "keywords": [
+    "p-run",
+    "prk",
+    "wasm",
+    "webassembly",
+    "neural-inference",
+    "tts",
+    "text-to-speech",
+    "streaming-tts",
+    "offline",
+    "supertonic",
+    "holostts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/314rock/P-Run.git",
+    "directory": "web"
+  },
+  "homepage": "https://314rock.github.io/P-Run/"
+}

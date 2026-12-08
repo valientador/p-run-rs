@@ -1,0 +1,8 @@
+[
+  {"id":"uk-short","language":"uk","role":"main","text":"Привіт, світе! Сьогодні чудовий день."},
+  {"id":"en-medium","language":"en","role":"main","text":"Artificial intelligence can generate natural speech directly on your device. No internet connection or external server is required."},
+  {"id":"de-long","language":"de","role":"main","text":"Künstliche Intelligenz verändert die Art und Weise, wie Menschen mit Computern kommunizieren. Moderne Sprachmodelle können Texte verstehen und natürliche Sprache erzeugen. Besonders wichtig sind dabei Geschwindigkeit, Datenschutz und ein möglichst geringer Speicherverbrauch."},
+  {"id":"uk-stress","language":"uk","role":"stress","text":"Зустріч відбудеться 15 квітня 2025 року о 7:30. Будь ласка, принесіть 3 документи."},
+  {"id":"en-stress","language":"en","role":"stress","text":"The meeting is on April 15, 2025, at 7:30. Please bring 3 documents."},
+  {"id":"de-stress","language":"de","role":"stress","text":"Das Treffen findet am 15. April 2025 um 7:30 Uhr statt. Bitte bringen Sie 3 Dokumente mit."}
+]

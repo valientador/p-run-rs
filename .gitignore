@@ -1,0 +1,10 @@
+/.local/
+/target/
+/web/assets/
+__pycache__/
+*.prk
+*.onnx
+*.wasm
+*.exe
+*.wav
+!/docs/audio/*.wav
